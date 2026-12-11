@@ -91,6 +91,15 @@ iob add midea-heatpump
 
 ## Changelog
 
+### 0.2.2 (2026-12-11)
+
+- Mit js-controller 8.0 getestet (Integrationstests laufen mit 8.0.x durch)
+- Entwicklung: `@iobroker/testing` auf 6.3.4 aktualisiert, das js-controller 8 unterstützt
+
+### 0.2.1 (2026-11-17)
+
+- Übersetzungen der Admin-Oberfläche und der Texte in `io-package.json` für alle unterstützten Sprachen
+
 ### 0.2.0 (2026-11-16)
 
 - Ausführliches Debug-Log: Antwortzeit jeder Anfrage, eine Zusammenfassung je Abfragezyklus, optional die Rohwerte der Register (neue Option _Rohwerte der Register ins Log schreiben_)

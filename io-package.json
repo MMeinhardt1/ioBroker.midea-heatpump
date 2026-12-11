@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "midea-heatpump",
-        "version": "0.2.1",
+        "version": "0.2.2",
         "news": {
+            "0.2.2": {
+                "en": "Tested with js-controller 8.0; test environment updated to @iobroker/testing 6 (no change to the adapter itself)",
+                "de": "Mit js-controller 8.0 getestet; Testumgebung auf @iobroker/testing 6 aktualisiert (keine Änderung am Adapter selbst)",
+                "ru": "Протестировано с js-controller 8.0; тестовая среда обновлена до @iobroker/testing 6 (сам адаптер не изменён)",
+                "pt": "Testado com js-controller 8.0; ambiente de testes atualizado para @iobroker/testing 6 (sem alterações no próprio adaptador)",
+                "nl": "Getest met js-controller 8.0; testomgeving bijgewerkt naar @iobroker/testing 6 (geen wijziging aan de adapter zelf)",
+                "fr": "Testé avec js-controller 8.0 ; environnement de test mis à jour vers @iobroker/testing 6 (aucune modification de l'adaptateur lui-même)",
+                "it": "Testato con js-controller 8.0; ambiente di test aggiornato a @iobroker/testing 6 (nessuna modifica all'adattatore)",
+                "es": "Probado con js-controller 8.0; entorno de pruebas actualizado a @iobroker/testing 6 (sin cambios en el propio adaptador)",
+                "pl": "Przetestowano z js-controller 8.0; środowisko testowe zaktualizowane do @iobroker/testing 6 (bez zmian w samym adapterze)",
+                "uk": "Протестовано з js-controller 8.0; тестове середовище оновлено до @iobroker/testing 6 (сам адаптер не змінено)",
+                "zh-cn": "已使用 js-controller 8.0 测试；测试环境更新为 @iobroker/testing 6（适配器本身无改动）"
+            },
             "0.2.1": {
                 "en": "Translations of the admin interface and adapter texts for all supported languages (previously only English and German)",
                 "de": "Übersetzungen der Admin-Oberfläche und der Adaptertexte für alle unterstützten Sprachen (bisher nur Englisch und Deutsch)",

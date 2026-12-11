@@ -93,6 +93,11 @@ iob add midea-heatpump
 
 ## Changelog
 
+### 0.2.2 (2026-12-11)
+
+- Tested with js-controller 8.0 (integration tests pass against 8.0.x)
+- Dev: updated `@iobroker/testing` to 6.3.4, which supports js-controller 8 (5.x failed with `iobroker.json: ENOENT` because js-controller 8 sets itself up on first start)
+
 ### 0.2.1 (2026-11-17)
 
 - Translations of the admin interface (`admin/i18n`) and of title, description and news in `io-package.json` for es, fr, it, nl, pl, pt, ru, uk and zh-cn (previously English text in these languages)
