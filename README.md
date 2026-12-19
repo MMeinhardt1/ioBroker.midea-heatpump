@@ -93,6 +93,11 @@ iob add midea-heatpump
 
 ## Changelog
 
+### 0.3.0 (2026-12-19)
+
+- The wait between Modbus requests now uses the adapter's built-in `delay()`
+- Dev: tests also run with Node.js 26; `@alcalzone/release-script-plugin-license` 5.2.2; Dependabot configuration added
+
 ### 0.2.2 (2026-12-11)
 
 - Tested with js-controller 8.0 (integration tests pass against 8.0.x)

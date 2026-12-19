@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "midea-heatpump",
-        "version": "0.2.2",
+        "version": "0.3.0",
         "news": {
+            "0.3.0": {
+                "en": "Maintenance: waiting between Modbus requests uses the adapter's delay function; tests also run with Node.js 26",
+                "de": "Wartung: Die Wartezeit zwischen Modbus-Anfragen nutzt die Delay-Funktion des Adapters; Tests laufen zusätzlich mit Node.js 26",
+                "ru": "Обслуживание: пауза между запросами Modbus использует функцию delay адаптера; тесты также выполняются с Node.js 26",
+                "pt": "Manutenção: a espera entre pedidos Modbus usa a função delay do adaptador; os testes também correm com Node.js 26",
+                "nl": "Onderhoud: de wachttijd tussen Modbus-verzoeken gebruikt de delay-functie van de adapter; tests draaien ook met Node.js 26",
+                "fr": "Maintenance : l'attente entre les requêtes Modbus utilise la fonction delay de l'adaptateur ; les tests tournent aussi avec Node.js 26",
+                "it": "Manutenzione: l'attesa tra le richieste Modbus usa la funzione delay dell'adattatore; i test girano anche con Node.js 26",
+                "es": "Mantenimiento: la espera entre solicitudes Modbus usa la función delay del adaptador; las pruebas también se ejecutan con Node.js 26",
+                "pl": "Konserwacja: oczekiwanie między zapytaniami Modbus korzysta z funkcji delay adaptera; testy działają także z Node.js 26",
+                "uk": "Обслуговування: очікування між запитами Modbus використовує функцію delay адаптера; тести також виконуються з Node.js 26",
+                "zh-cn": "维护：Modbus 请求之间的等待使用适配器的 delay 函数；测试也在 Node.js 26 上运行"
+            },
             "0.2.2": {
                 "en": "Tested with js-controller 8.0; test environment updated to @iobroker/testing 6 (no change to the adapter itself)",
                 "de": "Mit js-controller 8.0 getestet; Testumgebung auf @iobroker/testing 6 aktualisiert (keine Änderung am Adapter selbst)",
