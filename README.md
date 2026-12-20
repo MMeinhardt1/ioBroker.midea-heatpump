@@ -88,8 +88,7 @@ iob add midea-heatpump
 ```
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 0.4.0 (2026-12-20)
 
 - Object names (states and folders) are now translated into all 11 ioBroker languages; state IDs are unchanged
 - All code comments, log messages and raw register descriptions are now in English; the text values of `Einstellungen.Heizflaeche_Zone1` and `Temperaturen.Vorlauf_Soll_Quelle` are now English

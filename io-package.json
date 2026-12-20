@@ -1,198 +1,211 @@
 {
-    "common": {
-        "name": "midea-heatpump",
-        "version": "0.3.0",
-        "news": {
-            "0.3.0": {
-                "en": "Maintenance: waiting between Modbus requests uses the adapter's delay function; tests also run with Node.js 26",
-                "de": "Wartung: Die Wartezeit zwischen Modbus-Anfragen nutzt die Delay-Funktion des Adapters; Tests laufen zusätzlich mit Node.js 26",
-                "ru": "Обслуживание: пауза между запросами Modbus использует функцию delay адаптера; тесты также выполняются с Node.js 26",
-                "pt": "Manutenção: a espera entre pedidos Modbus usa a função delay do adaptador; os testes também correm com Node.js 26",
-                "nl": "Onderhoud: de wachttijd tussen Modbus-verzoeken gebruikt de delay-functie van de adapter; tests draaien ook met Node.js 26",
-                "fr": "Maintenance : l'attente entre les requêtes Modbus utilise la fonction delay de l'adaptateur ; les tests tournent aussi avec Node.js 26",
-                "it": "Manutenzione: l'attesa tra le richieste Modbus usa la funzione delay dell'adattatore; i test girano anche con Node.js 26",
-                "es": "Mantenimiento: la espera entre solicitudes Modbus usa la función delay del adaptador; las pruebas también se ejecutan con Node.js 26",
-                "pl": "Konserwacja: oczekiwanie między zapytaniami Modbus korzysta z funkcji delay adaptera; testy działają także z Node.js 26",
-                "uk": "Обслуговування: очікування між запитами Modbus використовує функцію delay адаптера; тести також виконуються з Node.js 26",
-                "zh-cn": "维护：Modbus 请求之间的等待使用适配器的 delay 函数；测试也在 Node.js 26 上运行"
-            },
-            "0.2.2": {
-                "en": "Tested with js-controller 8.0; test environment updated to @iobroker/testing 6 (no change to the adapter itself)",
-                "de": "Mit js-controller 8.0 getestet; Testumgebung auf @iobroker/testing 6 aktualisiert (keine Änderung am Adapter selbst)",
-                "ru": "Протестировано с js-controller 8.0; тестовая среда обновлена до @iobroker/testing 6 (сам адаптер не изменён)",
-                "pt": "Testado com js-controller 8.0; ambiente de testes atualizado para @iobroker/testing 6 (sem alterações no próprio adaptador)",
-                "nl": "Getest met js-controller 8.0; testomgeving bijgewerkt naar @iobroker/testing 6 (geen wijziging aan de adapter zelf)",
-                "fr": "Testé avec js-controller 8.0 ; environnement de test mis à jour vers @iobroker/testing 6 (aucune modification de l'adaptateur lui-même)",
-                "it": "Testato con js-controller 8.0; ambiente di test aggiornato a @iobroker/testing 6 (nessuna modifica all'adattatore)",
-                "es": "Probado con js-controller 8.0; entorno de pruebas actualizado a @iobroker/testing 6 (sin cambios en el propio adaptador)",
-                "pl": "Przetestowano z js-controller 8.0; środowisko testowe zaktualizowane do @iobroker/testing 6 (bez zmian w samym adapterze)",
-                "uk": "Протестовано з js-controller 8.0; тестове середовище оновлено до @iobroker/testing 6 (сам адаптер не змінено)",
-                "zh-cn": "已使用 js-controller 8.0 测试；测试环境更新为 @iobroker/testing 6（适配器本身无改动）"
-            },
-            "0.2.1": {
-                "en": "Translations of the admin interface and adapter texts for all supported languages (previously only English and German)",
-                "de": "Übersetzungen der Admin-Oberfläche und der Adaptertexte für alle unterstützten Sprachen (bisher nur Englisch und Deutsch)",
-                "ru": "Переводы интерфейса администрирования и текстов адаптера на все поддерживаемые языки (ранее только английский и немецкий)",
-                "pt": "Traduções da interface de administração e dos textos do adaptador para todos os idiomas suportados (antes apenas inglês e alemão)",
-                "nl": "Vertalingen van de beheerinterface en de adapterteksten voor alle ondersteunde talen (voorheen alleen Engels en Duits)",
-                "fr": "Traductions de l’interface d’administration et des textes de l’adaptateur pour toutes les langues prises en charge (auparavant uniquement anglais et allemand)",
-                "it": "Traduzioni dell’interfaccia di amministrazione e dei testi dell’adattatore per tutte le lingue supportate (finora solo inglese e tedesco)",
-                "es": "Traducciones de la interfaz de administración y de los textos del adaptador para todos los idiomas compatibles (antes solo inglés y alemán)",
-                "pl": "Tłumaczenia interfejsu administracyjnego i tekstów adaptera na wszystkie obsługiwane języki (wcześniej tylko angielski i niemiecki)",
-                "uk": "Переклади інтерфейсу адміністрування та текстів адаптера всіма підтримуваними мовами (раніше лише англійська та німецька)",
-                "zh-cn": "为所有支持的语言翻译管理界面和适配器文本（此前仅有英语和德语）"
-            },
-            "0.2.0": {
-                "en": "Detailed debug logging (response time per request, cycle summary, optional raw register dump), new state info.responseMsMax, IP/host validation in admin and at start-up, new instances start disabled",
-                "de": "Ausführliches Debug-Log (Antwortzeit je Anfrage, Zusammenfassung je Zyklus, optional Rohwerte), neuer Datenpunkt info.responseMsMax, Prüfung der IP-Adresse im Admin und beim Start, neue Instanzen starten deaktiviert",
-                "ru": "Подробное отладочное журналирование (время ответа на каждый запрос, сводка цикла, необязательный дамп необработанных регистров), новое состояние info.responseMsMax, проверка IP/хоста в админке и при запуске, новые экземпляры создаются отключёнными",
-                "pt": "Registo de depuração detalhado (tempo de resposta por pedido, resumo do ciclo, despejo opcional de registos brutos), novo estado info.responseMsMax, validação de IP/host na administração e no arranque, novas instâncias iniciam desativadas",
-                "nl": "Uitgebreide debug-logging (responstijd per verzoek, cyclussamenvatting, optionele dump van ruwe registers), nieuwe toestand info.responseMsMax, IP/host-controle in de beheerder en bij de start, nieuwe instanties starten uitgeschakeld",
-                "fr": "Journalisation de débogage détaillée (temps de réponse par requête, résumé de cycle, vidage optionnel des registres bruts), nouvel état info.responseMsMax, validation IP/hôte dans l’administration et au démarrage, les nouvelles instances démarrent désactivées",
-                "it": "Log di debug dettagliato (tempo di risposta per richiesta, riepilogo del ciclo, dump opzionale dei registri grezzi), nuovo stato info.responseMsMax, validazione IP/host nell’amministrazione e all’avvio, le nuove istanze partono disattivate",
-                "es": "Registro de depuración detallado (tiempo de respuesta por solicitud, resumen del ciclo, volcado opcional de registros brutos), nuevo estado info.responseMsMax, validación de IP/host en la administración y al iniciar, las nuevas instancias se crean desactivadas",
-                "pl": "Szczegółowe logowanie debug (czas odpowiedzi na zapytanie, podsumowanie cyklu, opcjonalny zrzut surowych rejestrów), nowy stan info.responseMsMax, walidacja IP/hosta w panelu i przy starcie, nowe instancje startują wyłączone",
-                "uk": "Детальне налагоджувальне журналювання (час відповіді на кожен запит, підсумок циклу, необов’язковий дамп необроблених регістрів), новий стан info.responseMsMax, перевірка IP/хоста в адмінці та під час запуску, нові екземпляри створюються вимкненими",
-                "zh-cn": "详细调试日志（每次请求的响应时间、周期摘要、可选原始寄存器转储），新状态 info.responseMsMax，在管理界面和启动时校验 IP/主机，新实例默认禁用"
-            },
-            "0.1.0": {
-                "en": "initial release: Midea MHC-V8WD2RN7, statistics, write support",
-                "de": "Erstveröffentlichung: Midea MHC-V8WD2RN7, Statistik, Schreibzugriff",
-                "ru": "первый выпуск: Midea MHC-V8WD2RN7, статистика, поддержка записи",
-                "pt": "versão inicial: Midea MHC-V8WD2RN7, estatísticas, suporte de escrita",
-                "nl": "eerste versie: Midea MHC-V8WD2RN7, statistieken, schrijfondersteuning",
-                "fr": "première version : Midea MHC-V8WD2RN7, statistiques, prise en charge de l’écriture",
-                "it": "prima versione: Midea MHC-V8WD2RN7, statistiche, supporto alla scrittura",
-                "es": "versión inicial: Midea MHC-V8WD2RN7, estadísticas, soporte de escritura",
-                "pl": "pierwsze wydanie: Midea MHC-V8WD2RN7, statystyki, obsługa zapisu",
-                "uk": "перший випуск: Midea MHC-V8WD2RN7, статистика, підтримка запису",
-                "zh-cn": "首个版本：Midea MHC-V8WD2RN7，统计，写入支持"
-            }
-        },
-        "titleLang": {
-            "en": "Midea heat pump",
-            "de": "Midea Wärmepumpe",
-            "ru": "Тепловой насос Midea",
-            "pt": "Bomba de calor Midea",
-            "nl": "Midea-warmtepomp",
-            "fr": "Pompe à chaleur Midea",
-            "it": "Pompa di calore Midea",
-            "es": "Bomba de calor Midea",
-            "pl": "Pompa ciepła Midea",
-            "uk": "Тепловий насос Midea",
-            "zh-cn": "Midea 热泵"
-        },
-        "desc": {
-            "en": "Midea air-to-water heat pumps via Modbus (RTU over TCP, Modbus TCP, RS-485) with daily statistics",
-            "de": "Midea-Luft-Wasser-Wärmepumpen über Modbus (RTU über TCP, Modbus TCP, RS-485) mit Tagesstatistik",
-            "ru": "Тепловые насосы воздух-вода Midea через Modbus (RTU поверх TCP, Modbus TCP, RS-485) с суточной статистикой",
-            "pt": "Bombas de calor ar-água Midea via Modbus (RTU sobre TCP, Modbus TCP, RS-485) com estatísticas diárias",
-            "nl": "Midea lucht-waterwarmtepompen via Modbus (RTU over TCP, Modbus TCP, RS-485) met dagstatistieken",
-            "fr": "Pompes à chaleur air-eau Midea via Modbus (RTU sur TCP, Modbus TCP, RS-485) avec statistiques journalières",
-            "it": "Pompe di calore aria-acqua Midea tramite Modbus (RTU su TCP, Modbus TCP, RS-485) con statistiche giornaliere",
-            "es": "Bombas de calor aire-agua Midea mediante Modbus (RTU sobre TCP, Modbus TCP, RS-485) con estadísticas diarias",
-            "pl": "Pompy ciepła powietrze-woda Midea przez Modbus (RTU przez TCP, Modbus TCP, RS-485) ze statystykami dziennymi",
-            "uk": "Теплові насоси повітря-вода Midea через Modbus (RTU через TCP, Modbus TCP, RS-485) з добовою статистикою",
-            "zh-cn": "通过 Modbus（RTU over TCP、Modbus TCP、RS-485）读取 Midea 空气源热泵，含每日统计"
-        },
-        "authors": [
-            "MMeinhardt1"
-        ],
-        "keywords": [
-            "midea",
-            "heatpump",
-            "waermepumpe",
-            "modbus",
-            "m-thermal"
-        ],
-        "platform": "Javascript/Node.js",
-        "icon": "midea-heatpump.png",
-        "extIcon": "https://raw.githubusercontent.com/MMeinhardt1/ioBroker.midea-heatpump/main/admin/midea-heatpump.png",
-        "enabled": false,
-        "readme": "https://github.com/MMeinhardt1/ioBroker.midea-heatpump/blob/main/README.md",
-        "loglevel": "info",
-        "mode": "daemon",
-        "type": "climate-control",
-        "compact": true,
-        "adminUI": {
-            "config": "json"
-        },
-        "supportCustoms": false,
-        "tier": 2,
-        "connectionType": "local",
-        "dataSource": "poll",
-        "dependencies": [
-            {
-                "js-controller": ">=6.0.11"
-            }
-        ],
-        "globalDependencies": [
-            {
-                "admin": ">=8.0.0"
-            }
-        ],
-        "licenseInformation": {
-            "license": "MIT",
-            "type": "free"
-        }
+  "common": {
+    "name": "midea-heatpump",
+    "version": "0.4.0",
+    "news": {
+      "0.4.0": {
+        "en": "Object names (states and folders) are now translated into all 11 ioBroker languages; state IDs are unchanged\nAll code comments, log messages and raw register descriptions are now in English; the text values of `Einstellungen.Heizflaeche_Zone1` and `Temperaturen.Vorlauf_Soll_Quelle` are now English\nA repeatedly failing read block is logged as a warning only once, then on debug level until it works again\nDev: release-script configuration (`.releaseconfig.json`), `AGENTS.md`, `DEVELOPMENT.md`; German documentation moved to `docs/de/README.md`; migration script renamed to `tools/migrate-from-flow.js`",
+        "de": "Objektnamen (Status und Ordner) sind jetzt in alle 11 ioBroker-Sprachen übersetzt.\nAlle Codekommentare, Logmeldungen und Registerbeschreibungen sind jetzt in Englisch; die Textwerte von `Einstellungen.Heizflaeche_Zone1` und `Temperaturen.Vorlauf_Soll_Quelle` sind jetzt Englisch\nEin Leseblock wird nur einmal als Warnung geloggt, dann auf Debug-Ebene, bis er wieder läuft\nDev: Release-Script-Konfiguration (`.releaseconfig.json`), `Agents.md`, `Development.md`; deutsche Dokumentation nach `docs/DE/README.md` verschoben; Migrationsskript umbenannt in `tools/migrate-from-flow.js`",
+        "ru": "Имена объектов (состояний и папок) теперь переведены на все 11 языков IOBroker; идентификаторы состояний не изменились\nВсе комментарии к коду, сообщения журнала и необработанные описания регистров теперь на английском языке; текстовые значения `Einstellungen.Heizflaeche_Zone1` и `Temperaturen.Vorlauf_Soll_Quelle` теперь на английском языке\nБлок чтения, который неоднократно выходил из строя, регистрируется как предупреждение только один раз, затем на уровне отладки до тех пор, пока не заработает снова\nРазработчик: конфигурация сценариев выпуска (`.releaseconfig.json`), `Agents.md`, `development.md`; немецкая документация перенесена в `docs/de/readme.md`; сценарий миграции переименован в `tools/migrate-from-flow.js`",
+        "pt": "Nomes de objetos (estados e pastas) agora são traduzidos em 11 idiomas do IOBroker; IDs de estado\nTodos os comentários de código, mensagens de log e descrições brutas de registros estão em inglês; os valores de texto de `Einstellungen.Heizflaeche_Zone1` e `Temperaturen.Vorlauf_Soll_Quelle` agora são ingleses\nUm bloco de leitura com falha repetida é registrado apenas uma vez e depurado até voltar a funcionar\nDev: configuração do script de lançamento (`.releaseconfig.json`), `agents.md`, `development.md`; documentação alemã movida para `docs/de/README.md`; script de migração renomeado para `tools/migrate-from-flow.js`",
+        "nl": "Objectnamen (staten en mappen) zijn nu vertaald in alle 11 talen van IOBroker; status-ID's zijn ongewijzigd\nAlle opmerkingen over de code, logberichten en onbewerkte registerbeschrijvingen zijn nu in het Engels; de tekstwaarden van `Einstellungen.Heizflaeche_Zone1` en `Temperaturen.Vorlauf_Soll_Quelle` zijn nu Engels\nEen leesblok dat herhaaldelijk niet werkt, wordt slechts één keer als waarschuwing geregistreerd en vervolgens op foutopsporingsniveau totdat het weer werkt\nDev: configuratie van het release-script (`.releaseconfig.json`), `Agents.md`, `Development.md`; Duitse documentatie verplaatst naar `docs/de/Readme.md`; migratiescript hernoemd naar `tools/migrate-from-flow.js",
+        "fr": "Les noms des objets (états et dossiers) sont désormais traduits dans les 11 langues d'IObroker ; les ID restent inchangés\nLes commentaires de code, les messages de log et les descriptions brutes des registres sont désormais en anglais ; les textes de « Einstellungen.Heizflaeche_Zone1 » et « Temperaturen.Vorlauf_Soll_Quelle » sont désormais en anglais\nUn bloc de lecture qui échoue est enregistré comme avertissement une seule fois, puis au niveau du débogage\nDev : release-script configuration (« .releaseconfig.json »), « Agents.md », « Development.md » ; documentation allemande déplacée vers « Docs/de/Readme.md » ; script de migration renommé en « tools/migrate-from-flow.js »",
+        "it": "I nomi degli oggetti (stati e cartelle) sono ora tradotti in 11 lingue IOBroker; gli ID di stato sono invariati\nTutti i commenti sul codice, i log e le descrizioni grezze dei registri sono ora in inglese; i valori testuali di `Einstellungen.Heizflaeche_Zone1` e `Temperaturen.Vorlauf_Soll_Quelle` sono ora in inglese\nUn blocco di lettura ripetuto viene registrato come avviso solo una volta, poi a livello di debug\nDev: release-script configuration (`.releaseconfig.json`), `agents.md`, `Development.md`; documentazione tedesca spostata in `docs/de/README.md`; script di migrazione rinominato `tools/migrate-from-flow.js`",
+        "es": "Los nombres de los objetos (estados y carpetas) ya están traducidos a los 11 idiomas de IOBroker; los ID de estado no cambian\nTodos los comentarios de código, mensajes de registro y descripciones de registro sin procesar están ahora en inglés; los valores de texto de «Einstellungen.Heizflaeche_Zone1» y «Temperaturen.Vorlauf_Soll_Quelle» están ahora en inglés\nUn bloqueo de lectura repetido se registra como aviso solo una vez y luego a nivel de depuración hasta que vuelve a funcionar\nDesarrollo: release-script configuration (`.releaseconfig.json), `Agents.md`, `Development.md`; la documentación alemana se trasladó a `docs/DE/README.md`; el guion de migración pasó a llamarse `tools/migrate-from-flow.js`",
+        "pl": "Nazwy obiektów (stany i foldery) są teraz tłumaczone na wszystkie 11 języków ioBroker; identyfikatory stanów pozostają niezmienione\nWszystkie komentarze do kodu, wiadomości dziennika i opisy surowego rejestru są teraz w języku angielskim; wartości tekstowe „Einstellungen.Heizflaeche_Zone1\" i „Temperaturen.Vorlauf_Soll_Quelle” są teraz angielskie\nWielokrotnie nieudany blok odczytu jest rejestrowany jako ostrzeżenie tylko raz, a następnie na poziomie debugowania, aż zadziała ponownie\nDev: konfiguracja release-script (`.releaseconfig.json`), `Agents.md`, `Development.md`; niemiecka dokumentacja przeniesiona do `docs/de/README.md`; skrypt migracji zmieniony na `tools/migrate-from-flow.js`",
+        "uk": "Назви об'єктів (стани та папки) тепер перекладено на всі 11 мов IObroker; ідентифікатори стану не змінюються\nУсі коментарі коду, повідомлення журналу та описи необроблених реєстрів тепер англійською мовою; текстові значення `Einstellungen.Heizflaeche_Zone1` та `Temperaturen.Vorlauf_Soll_Quelle` тепер англійські\nБлок читання, що повторно не працює, реєструється як попередження лише один раз, а потім на рівні налагодження, поки він не запрацює знову\nРозробник: конфігурація сценарію випуску (`.releaseconfig.json`), `Agents.md`, `Development.md`; німецька документація перенесена в `docs/de/README.md`; скрипт міграції перейменовано на `tools/migrate-from-flow.js`",
+        "zh-cn": "对象名称（状态和文件夹）现已翻译成所有 11 种 IOBroker 语言；状态 ID 保持不变\n所有代码注释、日志消息和原始寄存器描述现在均为英文；`Einstellungen.Heizflaeche_Zone1` 和 `Temperaturen.Vorlauf_Soll_Quelle`的文本值现在为英文\n重复失败的读取块仅作为警告记录一次，然后在调试级别上记录直到它再次起作用\n开发：发布脚本配置（`.releaseconfig.json`）、`agents.md`、`development.md`；德语文档移至 `docs/de/readme.md`；迁移脚本重命名为 `tools/migrate-from-from-flow.js`"
+      },
+      "0.3.0": {
+        "en": "Maintenance: waiting between Modbus requests uses the adapter's delay function; tests also run with Node.js 26",
+        "de": "Wartung: Die Wartezeit zwischen Modbus-Anfragen nutzt die Delay-Funktion des Adapters; Tests laufen zusätzlich mit Node.js 26",
+        "ru": "Обслуживание: пауза между запросами Modbus использует функцию delay адаптера; тесты также выполняются с Node.js 26",
+        "pt": "Manutenção: a espera entre pedidos Modbus usa a função delay do adaptador; os testes também correm com Node.js 26",
+        "nl": "Onderhoud: de wachttijd tussen Modbus-verzoeken gebruikt de delay-functie van de adapter; tests draaien ook met Node.js 26",
+        "fr": "Maintenance : l'attente entre les requêtes Modbus utilise la fonction delay de l'adaptateur ; les tests tournent aussi avec Node.js 26",
+        "it": "Manutenzione: l'attesa tra le richieste Modbus usa la funzione delay dell'adattatore; i test girano anche con Node.js 26",
+        "es": "Mantenimiento: la espera entre solicitudes Modbus usa la función delay del adaptador; las pruebas también se ejecutan con Node.js 26",
+        "pl": "Konserwacja: oczekiwanie między zapytaniami Modbus korzysta z funkcji delay adaptera; testy działają także z Node.js 26",
+        "uk": "Обслуговування: очікування між запитами Modbus використовує функцію delay адаптера; тести також виконуються з Node.js 26",
+        "zh-cn": "维护：Modbus 请求之间的等待使用适配器的 delay 函数；测试也在 Node.js 26 上运行"
+      },
+      "0.2.2": {
+        "en": "Tested with js-controller 8.0; test environment updated to @iobroker/testing 6 (no change to the adapter itself)",
+        "de": "Mit js-controller 8.0 getestet; Testumgebung auf @iobroker/testing 6 aktualisiert (keine Änderung am Adapter selbst)",
+        "ru": "Протестировано с js-controller 8.0; тестовая среда обновлена до @iobroker/testing 6 (сам адаптер не изменён)",
+        "pt": "Testado com js-controller 8.0; ambiente de testes atualizado para @iobroker/testing 6 (sem alterações no próprio adaptador)",
+        "nl": "Getest met js-controller 8.0; testomgeving bijgewerkt naar @iobroker/testing 6 (geen wijziging aan de adapter zelf)",
+        "fr": "Testé avec js-controller 8.0 ; environnement de test mis à jour vers @iobroker/testing 6 (aucune modification de l'adaptateur lui-même)",
+        "it": "Testato con js-controller 8.0; ambiente di test aggiornato a @iobroker/testing 6 (nessuna modifica all'adattatore)",
+        "es": "Probado con js-controller 8.0; entorno de pruebas actualizado a @iobroker/testing 6 (sin cambios en el propio adaptador)",
+        "pl": "Przetestowano z js-controller 8.0; środowisko testowe zaktualizowane do @iobroker/testing 6 (bez zmian w samym adapterze)",
+        "uk": "Протестовано з js-controller 8.0; тестове середовище оновлено до @iobroker/testing 6 (сам адаптер не змінено)",
+        "zh-cn": "已使用 js-controller 8.0 测试；测试环境更新为 @iobroker/testing 6（适配器本身无改动）"
+      },
+      "0.2.1": {
+        "en": "Translations of the admin interface and adapter texts for all supported languages (previously only English and German)",
+        "de": "Übersetzungen der Admin-Oberfläche und der Adaptertexte für alle unterstützten Sprachen (bisher nur Englisch und Deutsch)",
+        "ru": "Переводы интерфейса администрирования и текстов адаптера на все поддерживаемые языки (ранее только английский и немецкий)",
+        "pt": "Traduções da interface de administração e dos textos do adaptador para todos os idiomas suportados (antes apenas inglês e alemão)",
+        "nl": "Vertalingen van de beheerinterface en de adapterteksten voor alle ondersteunde talen (voorheen alleen Engels en Duits)",
+        "fr": "Traductions de l’interface d’administration et des textes de l’adaptateur pour toutes les langues prises en charge (auparavant uniquement anglais et allemand)",
+        "it": "Traduzioni dell’interfaccia di amministrazione e dei testi dell’adattatore per tutte le lingue supportate (finora solo inglese e tedesco)",
+        "es": "Traducciones de la interfaz de administración y de los textos del adaptador para todos los idiomas compatibles (antes solo inglés y alemán)",
+        "pl": "Tłumaczenia interfejsu administracyjnego i tekstów adaptera na wszystkie obsługiwane języki (wcześniej tylko angielski i niemiecki)",
+        "uk": "Переклади інтерфейсу адміністрування та текстів адаптера всіма підтримуваними мовами (раніше лише англійська та німецька)",
+        "zh-cn": "为所有支持的语言翻译管理界面和适配器文本（此前仅有英语和德语）"
+      },
+      "0.2.0": {
+        "en": "Detailed debug logging (response time per request, cycle summary, optional raw register dump), new state info.responseMsMax, IP/host validation in admin and at start-up, new instances start disabled",
+        "de": "Ausführliches Debug-Log (Antwortzeit je Anfrage, Zusammenfassung je Zyklus, optional Rohwerte), neuer Datenpunkt info.responseMsMax, Prüfung der IP-Adresse im Admin und beim Start, neue Instanzen starten deaktiviert",
+        "ru": "Подробное отладочное журналирование (время ответа на каждый запрос, сводка цикла, необязательный дамп необработанных регистров), новое состояние info.responseMsMax, проверка IP/хоста в админке и при запуске, новые экземпляры создаются отключёнными",
+        "pt": "Registo de depuração detalhado (tempo de resposta por pedido, resumo do ciclo, despejo opcional de registos brutos), novo estado info.responseMsMax, validação de IP/host na administração e no arranque, novas instâncias iniciam desativadas",
+        "nl": "Uitgebreide debug-logging (responstijd per verzoek, cyclussamenvatting, optionele dump van ruwe registers), nieuwe toestand info.responseMsMax, IP/host-controle in de beheerder en bij de start, nieuwe instanties starten uitgeschakeld",
+        "fr": "Journalisation de débogage détaillée (temps de réponse par requête, résumé de cycle, vidage optionnel des registres bruts), nouvel état info.responseMsMax, validation IP/hôte dans l’administration et au démarrage, les nouvelles instances démarrent désactivées",
+        "it": "Log di debug dettagliato (tempo di risposta per richiesta, riepilogo del ciclo, dump opzionale dei registri grezzi), nuovo stato info.responseMsMax, validazione IP/host nell’amministrazione e all’avvio, le nuove istanze partono disattivate",
+        "es": "Registro de depuración detallado (tiempo de respuesta por solicitud, resumen del ciclo, volcado opcional de registros brutos), nuevo estado info.responseMsMax, validación de IP/host en la administración y al iniciar, las nuevas instancias se crean desactivadas",
+        "pl": "Szczegółowe logowanie debug (czas odpowiedzi na zapytanie, podsumowanie cyklu, opcjonalny zrzut surowych rejestrów), nowy stan info.responseMsMax, walidacja IP/hosta w panelu i przy starcie, nowe instancje startują wyłączone",
+        "uk": "Детальне налагоджувальне журналювання (час відповіді на кожен запит, підсумок циклу, необов’язковий дамп необроблених регістрів), новий стан info.responseMsMax, перевірка IP/хоста в адмінці та під час запуску, нові екземпляри створюються вимкненими",
+        "zh-cn": "详细调试日志（每次请求的响应时间、周期摘要、可选原始寄存器转储），新状态 info.responseMsMax，在管理界面和启动时校验 IP/主机，新实例默认禁用"
+      },
+      "0.1.0": {
+        "en": "initial release: Midea MHC-V8WD2RN7, statistics, write support",
+        "de": "Erstveröffentlichung: Midea MHC-V8WD2RN7, Statistik, Schreibzugriff",
+        "ru": "первый выпуск: Midea MHC-V8WD2RN7, статистика, поддержка записи",
+        "pt": "versão inicial: Midea MHC-V8WD2RN7, estatísticas, suporte de escrita",
+        "nl": "eerste versie: Midea MHC-V8WD2RN7, statistieken, schrijfondersteuning",
+        "fr": "première version : Midea MHC-V8WD2RN7, statistiques, prise en charge de l’écriture",
+        "it": "prima versione: Midea MHC-V8WD2RN7, statistiche, supporto alla scrittura",
+        "es": "versión inicial: Midea MHC-V8WD2RN7, estadísticas, soporte de escritura",
+        "pl": "pierwsze wydanie: Midea MHC-V8WD2RN7, statystyki, obsługa zapisu",
+        "uk": "перший випуск: Midea MHC-V8WD2RN7, статистика, підтримка запису",
+        "zh-cn": "首个版本：Midea MHC-V8WD2RN7，统计，写入支持"
+      }
     },
-    "native": {
-        "model": "midea-mhc-v8wd2rn7",
-        "connectionType": "tcprtu",
-        "host": "",
-        "port": 502,
-        "unitId": 1,
-        "serialPort": "/dev/ttyUSB0",
-        "baudRate": 9600,
-        "parity": "none",
-        "stopBits": 1,
-        "pollInterval": 10,
-        "settingsInterval": 300,
-        "timeout": 3000,
-        "requestDelay": 250,
-        "retries": 1,
-        "maxGap": 0,
-        "maxBlock": 60,
-        "createRawStates": true,
-        "allowWrite": false,
-        "hasTbh": false,
-        "hasZone2": false,
-        "meterStateId": "",
-        "meterFactor": 1,
-        "heatMeterStateId": "",
-        "heatMeterFactor": 1,
-        "heatPowerStateId": "",
-        "fastPollStateId": "",
-        "fastPollFollowUpMin": 3,
-        "minKwhCop": 0.2,
-        "diMargin": 2,
-        "diWeekday": -1,
-        "diTime": "",
-        "diWindowMin": 30,
-        "logRawValues": false
+    "titleLang": {
+      "en": "Midea heat pump",
+      "de": "Midea Wärmepumpe",
+      "ru": "Тепловой насос Midea",
+      "pt": "Bomba de calor Midea",
+      "nl": "Midea-warmtepomp",
+      "fr": "Pompe à chaleur Midea",
+      "it": "Pompa di calore Midea",
+      "es": "Bomba de calor Midea",
+      "pl": "Pompa ciepła Midea",
+      "uk": "Тепловий насос Midea",
+      "zh-cn": "Midea 热泵"
     },
-    "objects": [],
-    "instanceObjects": [
-        {
-            "_id": "info",
-            "type": "channel",
-            "common": {
-                "name": "Information"
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.connection",
-            "type": "state",
-            "common": {
-                "role": "indicator.connected",
-                "name": "Verbindung zur Wärmepumpe",
-                "type": "boolean",
-                "read": true,
-                "write": false,
-                "def": false
-            },
-            "native": {}
-        }
-    ]
+    "desc": {
+      "en": "Midea air-to-water heat pumps via Modbus (RTU over TCP, Modbus TCP, RS-485) with daily statistics",
+      "de": "Midea-Luft-Wasser-Wärmepumpen über Modbus (RTU über TCP, Modbus TCP, RS-485) mit Tagesstatistik",
+      "ru": "Тепловые насосы воздух-вода Midea через Modbus (RTU поверх TCP, Modbus TCP, RS-485) с суточной статистикой",
+      "pt": "Bombas de calor ar-água Midea via Modbus (RTU sobre TCP, Modbus TCP, RS-485) com estatísticas diárias",
+      "nl": "Midea lucht-waterwarmtepompen via Modbus (RTU over TCP, Modbus TCP, RS-485) met dagstatistieken",
+      "fr": "Pompes à chaleur air-eau Midea via Modbus (RTU sur TCP, Modbus TCP, RS-485) avec statistiques journalières",
+      "it": "Pompe di calore aria-acqua Midea tramite Modbus (RTU su TCP, Modbus TCP, RS-485) con statistiche giornaliere",
+      "es": "Bombas de calor aire-agua Midea mediante Modbus (RTU sobre TCP, Modbus TCP, RS-485) con estadísticas diarias",
+      "pl": "Pompy ciepła powietrze-woda Midea przez Modbus (RTU przez TCP, Modbus TCP, RS-485) ze statystykami dziennymi",
+      "uk": "Теплові насоси повітря-вода Midea через Modbus (RTU через TCP, Modbus TCP, RS-485) з добовою статистикою",
+      "zh-cn": "通过 Modbus（RTU over TCP、Modbus TCP、RS-485）读取 Midea 空气源热泵，含每日统计"
+    },
+    "authors": [
+      "MMeinhardt1"
+    ],
+    "keywords": [
+      "midea",
+      "heatpump",
+      "waermepumpe",
+      "modbus",
+      "m-thermal"
+    ],
+    "platform": "Javascript/Node.js",
+    "icon": "midea-heatpump.png",
+    "extIcon": "https://raw.githubusercontent.com/MMeinhardt1/ioBroker.midea-heatpump/main/admin/midea-heatpump.png",
+    "enabled": false,
+    "readme": "https://github.com/MMeinhardt1/ioBroker.midea-heatpump/blob/main/README.md",
+    "loglevel": "info",
+    "mode": "daemon",
+    "type": "climate-control",
+    "compact": true,
+    "adminUI": {
+      "config": "json"
+    },
+    "supportCustoms": false,
+    "tier": 2,
+    "connectionType": "local",
+    "dataSource": "poll",
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=8.0.0"
+      }
+    ],
+    "licenseInformation": {
+      "license": "MIT",
+      "type": "free"
+    }
+  },
+  "native": {
+    "model": "midea-mhc-v8wd2rn7",
+    "connectionType": "tcprtu",
+    "host": "",
+    "port": 502,
+    "unitId": 1,
+    "serialPort": "/dev/ttyUSB0",
+    "baudRate": 9600,
+    "parity": "none",
+    "stopBits": 1,
+    "pollInterval": 10,
+    "settingsInterval": 300,
+    "timeout": 3000,
+    "requestDelay": 250,
+    "retries": 1,
+    "maxGap": 0,
+    "maxBlock": 60,
+    "createRawStates": true,
+    "allowWrite": false,
+    "hasTbh": false,
+    "hasZone2": false,
+    "meterStateId": "",
+    "meterFactor": 1,
+    "heatMeterStateId": "",
+    "heatMeterFactor": 1,
+    "heatPowerStateId": "",
+    "fastPollStateId": "",
+    "fastPollFollowUpMin": 3,
+    "minKwhCop": 0.2,
+    "diMargin": 2,
+    "diWeekday": -1,
+    "diTime": "",
+    "diWindowMin": 30,
+    "logRawValues": false
+  },
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "role": "indicator.connected",
+        "name": "Verbindung zur Wärmepumpe",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    }
+  ]
 }
