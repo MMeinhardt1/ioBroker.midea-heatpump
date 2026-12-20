@@ -208,6 +208,8 @@ describe('Translations of object names', () => {
         s.onMeter(100);
         s.onHeatMeter(300);
         s.setReady();
+        s.onRegister(110, 36, 36);
+        s.onRegister(104, 30, 30);
         s.update(day1);
         for (const [mode, kwh] of [
             [16, 101],

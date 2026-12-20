@@ -2507,6 +2507,18 @@
         "uk": "ТЕН бака (TBH) дозволено (не: працює)",
         "zh-cn": "水箱电加热 (TBH) 已允许（非：运行中）"
     },
+    "Temperature difference flow - return": {
+        "de": "Spreizung Vorlauf - Rücklauf",
+        "ru": "Разница температур подачи и обратки",
+        "pt": "Diferença de temperatura ida - retorno",
+        "nl": "Temperatuurverschil aanvoer - retour",
+        "fr": "Écart de température départ - retour",
+        "it": "Differenza di temperatura mandata - ritorno",
+        "es": "Diferencia de temperatura impulsión - retorno",
+        "pl": "Różnica temperatur zasilanie - powrót",
+        "uk": "Різниця температур подачі та зворотки",
+        "zh-cn": "供回水温差"
+    },
     "Temperatures": {
         "de": "Temperaturen",
         "ru": "Температуры",
