@@ -2,7 +2,7 @@
 
 # ioBroker.midea-heatpump
 
-**[Deutsche Version](README.de.md)**
+**[Deutsche Dokumentation](docs/de/README.md)**
 
 ioBroker adapter for Midea air-to-water heat pumps (M-Thermal protocol) via Modbus – directly over RS-485, via Modbus TCP, or as RTU frames over TCP (e.g. an ESP32 bridge running `stream_server`).
 
@@ -14,11 +14,7 @@ ioBroker adapter for Midea air-to-water heat pumps (M-Thermal protocol) via Modb
 
 The model cannot be detected automatically via Modbus, so you select it in the instance configuration. At startup the adapter checks the "unit capacity" register (123) and logs a warning if it does not match the selected model.
 
-### Adding more models
-
-1. Create a file in `lib/models/`. Common registers and mappings come from `midea-common.js`; with `extendModel()` you describe only the differences (capacity, backup heater stages, invalid addresses, additional or missing registers).
-2. Add the model to `lib/models/index.js`.
-3. Add it to the dropdown in `admin/jsonConfig.json`.
+More models can be added, see [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Features
 
@@ -52,7 +48,7 @@ The model cannot be detected automatically via Modbus, so you select it in the i
 
     Values outside the limits are rejected. Bit fields are read fresh, one bit is changed and the value is written back. After every write the register is read back and the data point is acknowledged.
 
-Data point names are in German (e.g. `Temperaturen.Vorlauf` = flow temperature, `Tageswerte` = daily values), matching the original Node-RED flow this adapter replaces.
+State IDs are German (e.g. `Temperaturen.Vorlauf` = flow temperature, `Tageswerte` = daily values), matching the original Node-RED flow this adapter replaces, so existing scripts, Node-RED flows and InfluxDB/Grafana queries keep working. The object names are shown in all 11 ioBroker languages.
 
 ## Configuration (example: ESP bridge)
 
@@ -72,7 +68,7 @@ Note: a stream_server usually serves only one client per port. The ioBroker modb
 
 ## Migration from the Node-RED flow
 
-`tools/migration_von_flow.js` (ioBroker JavaScript script) copies the current daily values and the InfluxDB settings, keeping the same aliases, from `0_userdata.0.Wärmepumpe.*` to the adapter's data points. Grafana keeps working unchanged. Run it once with `DRY_RUN = true` first.
+`tools/migrate-from-flow.js` (ioBroker JavaScript script) copies the current daily values and the InfluxDB settings, keeping the same aliases, from `0_userdata.0.Wärmepumpe.*` to the adapter's data points. Grafana keeps working unchanged. Run it once with `DRY_RUN = true` first.
 
 ## Troubleshooting
 
@@ -92,6 +88,13 @@ iob add midea-heatpump
 ```
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- Object names (states and folders) are now translated into all 11 ioBroker languages; state IDs are unchanged
+- All code comments, log messages and raw register descriptions are now in English; the text values of `Einstellungen.Heizflaeche_Zone1` and `Temperaturen.Vorlauf_Soll_Quelle` are now English
+- A repeatedly failing read block is logged as a warning only once, then on debug level until it works again
+- Dev: release-script configuration (`.releaseconfig.json`), `AGENTS.md`, `DEVELOPMENT.md`; German documentation moved to `docs/de/README.md`; migration script renamed to `tools/migrate-from-flow.js`
 
 ### 0.3.0 (2026-12-19)
 

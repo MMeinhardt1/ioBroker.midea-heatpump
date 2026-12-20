@@ -1,8 +1,8 @@
-![Logo](admin/midea-heatpump.png)
+![Logo](../../admin/midea-heatpump.png)
 
 # ioBroker.midea-heatpump
 
-**[English version](README.md)**
+**[English version](../../README.md)** · Changelog: siehe [README](../../README.md#changelog)
 
 Adapter für Midea-Luft-Wasser-Wärmepumpen (M-Thermal-Protokoll) über Modbus – direkt per RS-485, per Modbus TCP oder als RTU-Telegramme über TCP (z. B. ESP32-Bridge mit `stream_server`).
 
@@ -14,11 +14,7 @@ Adapter für Midea-Luft-Wasser-Wärmepumpen (M-Thermal-Protokoll) über Modbus �
 
 Eine automatische Modellerkennung ist über Modbus nicht möglich, das Modell wird in der Instanz-Konfiguration gewählt. Beim Start prüft der Adapter das Register „Unit capacity“ (123) und warnt, wenn es nicht zum gewählten Modell passt.
 
-### Weitere Modelle ergänzen
-
-1. Datei unter `lib/models/` anlegen. Gemeinsame Register und Zuordnungen kommen aus `midea-common.js`, mit `extendModel()` werden nur die Abweichungen beschrieben (Leistung, Stufen der Zusatzheizung, ungültige Adressen, zusätzliche oder entfallende Register).
-2. Das Modell in `lib/models/index.js` eintragen.
-3. Die Auswahl im Dropdown in `admin/jsonConfig.json` ergänzen.
+Weitere Modelle lassen sich ergänzen, siehe [DEVELOPMENT.md](../../DEVELOPMENT.md) (englisch).
 
 ## Funktionen
 
@@ -70,7 +66,7 @@ Hinweis: Der stream_server nimmt pro Port in der Regel nur einen Client sinnvoll
 
 ## Umzug vom Node-RED-Flow
 
-Das Skript `tools/migration_von_flow.js` (ioBroker-JavaScript) überträgt die heutigen Tageswerte und die InfluxDB-Einstellungen mit denselben Aliasen von `0_userdata.0.Wärmepumpe.*` auf die Datenpunkte des Adapters. Grafana läuft dadurch unverändert weiter. Zuerst einmal mit `DRY_RUN = true` ausführen.
+Das Skript `tools/migrate-from-flow.js` (ioBroker-JavaScript) überträgt die heutigen Tageswerte und die InfluxDB-Einstellungen mit denselben Aliasen von `0_userdata.0.Wärmepumpe.*` auf die Datenpunkte des Adapters. Grafana läuft dadurch unverändert weiter. Zuerst einmal mit `DRY_RUN = true` ausführen.
 
 ## Fehlersuche
 
@@ -89,34 +85,6 @@ iob url https://github.com/MMeinhardt1/ioBroker.midea-heatpump
 iob add midea-heatpump
 ```
 
-## Changelog
+## Lizenz
 
-### 0.3.0 (2026-12-19)
-
-- Die Wartezeit zwischen Modbus-Anfragen nutzt jetzt `delay()` des Adapters
-- Entwicklung: Tests zusätzlich mit Node.js 26; `@alcalzone/release-script-plugin-license` 5.2.2; Dependabot-Konfiguration ergänzt
-
-### 0.2.2 (2026-12-11)
-
-- Mit js-controller 8.0 getestet (Integrationstests laufen mit 8.0.x durch)
-- Entwicklung: `@iobroker/testing` auf 6.3.4 aktualisiert, das js-controller 8 unterstützt
-
-### 0.2.1 (2026-11-17)
-
-- Übersetzungen der Admin-Oberfläche und der Texte in `io-package.json` für alle unterstützten Sprachen
-
-### 0.2.0 (2026-11-16)
-
-- Ausführliches Debug-Log: Antwortzeit jeder Anfrage, eine Zusammenfassung je Abfragezyklus, optional die Rohwerte der Register (neue Option _Rohwerte der Register ins Log schreiben_)
-- Neuer Datenpunkt `info.responseMsMax` (längste Antwortzeit im letzten Abfragezyklus)
-- IP-Adresse / Hostname wird in der Admin-Oberfläche geprüft (ungültig = nicht speicherbar) und beim Start bereinigt (z. B. ein Komma am Ende)
-- Neue Instanzen werden deaktiviert angelegt und starten erst nach der Konfiguration
-- Für jede neue Version wird automatisch ein GitHub-Release mit diesen Notizen angelegt (keine Veröffentlichung auf npm)
-
-### 0.1.0 (2026-11-15)
-
-- Erstveröffentlichung: Midea MHC-V8WD2RN7, Statistik aus dem bisherigen Node-RED-Flow, Schreibzugriff mit Grenzprüfung
-
-## License
-
-MIT License, Copyright (c) 2026 MMeinhardt1
+MIT, siehe [README](../../README.md#license).

@@ -3,7 +3,8 @@
   "version": "0.3.0",
   "description": "ioBroker adapter for Midea air-to-water heat pumps (M-Thermal / R290 monoblock) via Modbus RTU/TCP",
   "author": {
-    "name": "MMeinhardt1"
+    "name": "MMeinhardt1",
+    "email": "github.meinhardt@icloud.com"
   },
   "homepage": "https://github.com/MMeinhardt1/ioBroker.midea-heatpump",
   "license": "MIT",

@@ -1,4 +1,4 @@
-// Typen fuer die Modell-Definitionen (nur fuer den Typecheck, keine Laufzeitwirkung)
+// Types of the model definitions (type check only, no effect at runtime)
 
 export type RegType = 'U16' | 'S16' | 'U32' | 'S32';
 
@@ -19,9 +19,9 @@ export type BitDef = [number, string, string, boolean?, string?];
 export interface WriteDef {
     min?: number;
     max?: number;
-    /** Register, dessen aktueller Wert die Untergrenze liefert */
+    /** register whose current value provides the lower limit */
     minFrom?: number;
-    /** Register, dessen aktueller Wert die Obergrenze liefert */
+    /** register whose current value provides the upper limit */
     maxFrom?: number;
 }
 
@@ -37,7 +37,7 @@ export interface MappingDef {
     write?: WriteDef;
     bits?: BitDef[];
     feature?: string;
-    /** Register wird nur intern fuer die Statistik verwendet (kein eigener Datenpunkt) */
+    /** register is only used internally for the statistics (no state of its own) */
     stat?: boolean;
 }
 
@@ -45,23 +45,23 @@ export interface ModelDef {
     id: string;
     label: string;
     manufacturer: string;
-    /** Registertabelle (bereits mit Erweiterungen zusammengefuehrt) */
+    /** register table (already merged with extensions) */
     registers: RegisterDef[];
     mapping: Record<number, MappingDef>;
-    /** Adressen, die das Geraet mit "Illegal Data Address" ablehnt; Lesebloecke werden darum herum gebildet */
+    /** addresses the device rejects with "Illegal Data Address"; read blocks are built around them */
     invalidAddresses: number[];
-    /** Merkmale des Modells */
+    /** features of the model */
     features: {
-        /** Anzahl Stufen der internen Zusatzheizung (0 = keine) */
+        /** number of stages of the internal backup heater (0 = none) */
         ibhStages: number;
-        /** Leistung je Stufe in kW (nur Anzeige/Doku) */
+        /** power per stage in kW (display/documentation only) */
         ibhStepKw?: number;
         cooling: boolean;
         zone2: boolean;
         tbh: boolean;
     };
-    /** Plausibilitaetspruefung beim Start: Register -> erwarteter Wert (skaliert) */
+    /** plausibility check at start: register -> expected value (scaled) */
     expect?: Record<number, number>;
-    /** Register, aus dem die Modell-Plausibilitaet gelesen wird, mit Text fuer das Log */
+    /** free-text notes about the model */
     notes?: string;
 }

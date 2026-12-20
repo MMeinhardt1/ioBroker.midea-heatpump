@@ -1,14 +1,14 @@
 'use strict';
 
 /**
- * Kleiner Modbus-Simulator fuer Tests: RTU-Telegramme ueber TCP (wie die ESP-Bridge mit stream_server).
- * Unterstuetzt FC03 und FC06, lehnt ungueltige Adressen mit Exception 2 ab und kann einzelne Antworten auslassen.
+ * Small Modbus simulator for tests: RTU frames over TCP (like the ESP bridge with stream_server).
+ * Supports FC03 and FC06, rejects invalid addresses with exception 2 and can drop single answers.
  */
 
 const net = require('node:net');
 
 /**
- * @param {Buffer} buf - Daten
+ * @param {Buffer} buf - data
  * @returns {number} CRC16 (Modbus)
  */
 function crc16(buf) {
@@ -23,8 +23,8 @@ function crc16(buf) {
 }
 
 /**
- * @param {Buffer} body - Telegramm ohne CRC
- * @returns {Buffer} Telegramm mit CRC
+ * @param {Buffer} body - frame without CRC
+ * @returns {Buffer} frame with CRC
  */
 function withCrc(body) {
     const c = crc16(body);
@@ -32,13 +32,13 @@ function withCrc(body) {
 }
 
 /**
- * Simulator starten.
+ * Start the simulator.
  *
- * @param {object} opt - Optionen
- * @param {number} opt.port - TCP-Port
- * @param {Record<number, number>} opt.registers - Registerwerte (Rohwerte)
- * @param {Set<number>} opt.invalid - ungueltige Adressen
- * @param {(req: { fc: number, addr: number, qty: number }) => boolean} [opt.drop] - true = keine Antwort
+ * @param {object} opt - options
+ * @param {number} opt.port - TCP port
+ * @param {Record<number, number>} opt.registers - register values (raw values)
+ * @param {Set<number>} opt.invalid - invalid addresses
+ * @param {(req: { fc: number, addr: number, qty: number }) => boolean} [opt.drop] - true = no answer
  * @returns {Promise<{ server: net.Server, registers: Record<number, number>, log: object[] }>} Simulator
  */
 function startSimulator(opt) {

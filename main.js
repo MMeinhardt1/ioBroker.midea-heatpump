@@ -2,7 +2,7 @@
 
 /*
  * ioBroker.midea-heatpump
- * Midea-Luft-Wasser-Waermepumpen ueber Modbus (RTU ueber TCP, Modbus TCP oder RS-485).
+ * Midea air-to-water heat pumps via Modbus (RTU over TCP, Modbus TCP or RS-485).
  */
 
 const utils = require('@iobroker/adapter-core');
@@ -10,6 +10,37 @@ const ModbusConnection = require('./lib/modbus');
 const { buildBlocks, decode, encode } = require('./lib/decoder');
 const { getModel } = require('./lib/models');
 const { Statistics } = require('./lib/statistics');
+const { translateName } = require('./lib/i18n');
+
+/** English names of the folders (state IDs stay German for compatibility), translated via lib/names.json */
+const FOLDER_NAMES = /** @type {Record<string, string>} */ ({
+    Betrieb: 'Operation',
+    Desinfektion: 'Disinfection',
+    Einstellungen: 'Settings',
+    'Einstellungen.Service': 'Service menu',
+    Funktion: 'Functions',
+    Heizkurve: 'Heating curve',
+    Heizstab: 'Backup heater',
+    'Heizstab.Intern': 'Internal',
+    Info: 'Device info',
+    Register: 'Raw registers',
+    Status: 'Status',
+    Steuerung: 'Control',
+    Stromverbrauch: 'Electricity consumption',
+    'Stromverbrauch.Intern': 'Internal',
+    Tageswerte: 'Daily values',
+    'Tageswerte.Heizen': 'Heating',
+    'Tageswerte.Warmwasser': 'Hot water',
+    'Tageswerte.WP intern': 'HP internal',
+    'Tageswerte.WP intern.Heizen': 'Heating',
+    'Tageswerte.WP intern.Warmwasser': 'Hot water',
+    'Tageswerte.WP intern.Intern': 'Internal',
+    Temperaturen: 'Temperatures',
+    Verdichter: 'Compressor',
+    'Verdichter.Heizen': 'Heating',
+    'Verdichter.Warmwasser': 'Hot water',
+    'Verdichter.Intern': 'Internal',
+});
 
 /**
  * Check an IPv4 address or host name (same rule as the validator in admin/jsonConfig.json).
@@ -30,7 +61,7 @@ const RECONNECT_AFTER_FAILURES = 3;
 
 class MideaHeatpump extends utils.Adapter {
     /**
-     * @param {Partial<utils.AdapterOptions>} [options] - Adapter-Optionen
+     * @param {Partial<utils.AdapterOptions>} [options] - adapter options
      */
     constructor(options) {
         super({ ...options, name: 'midea-heatpump' });
@@ -49,15 +80,17 @@ class MideaHeatpump extends utils.Adapter {
         this._invalid = new Set();
         /** @type {import('./lib/models/types').RegisterDef[]} */
         this._registers = [];
-        /** zuletzt geschriebene Werte je Datenpunkt (nur bei Aenderung schreiben) */
+        /** blocks whose last read failed (to log a recurring error only once at warn level) */
+        this._blockErrors = new Set();
+        /** last written value per state (write only on change) */
         this._last = new Map();
         /** angelegte Objekte (relative ID -> Promise) */
         this._objects = new Map();
         /** values changed in the current poll cycle (for the debug summary) */
         this._changed = 0;
-        /** zuletzt angezeigte Werte je Register (nach transform) */
+        /** last shown value per register (after transform) */
         this._values = {};
-        /** beschreibbare Datenpunkte: relative ID -> Ziel */
+        /** writable states: relative ID -> target */
         this._writable = new Map();
         this._fast = { on: undefined, sentAt: 0, followUpUntil: 0 };
         this._modelChecked = false;
@@ -70,11 +103,11 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     // =====================================================================================
-    // Start
+    // start
     // =====================================================================================
 
     /**
-     * Adapter gestartet.
+     * The adapter has started.
      */
     async onReady() {
         const cfg = this.config;
@@ -87,7 +120,7 @@ class MideaHeatpump extends utils.Adapter {
 
         this.model = getModel(cfg.model);
         if (!this.model) {
-            this.log.error(`Unbekanntes Modell "${cfg.model}" – bitte in der Instanz-Konfiguration ein Modell wählen`);
+            this.log.error(`Unknown model "${cfg.model}" - please select a model in the instance settings`);
             return;
         }
         if (cfg.connectionType !== 'serial' && !isValidHost(cfg.host)) {
@@ -98,7 +131,7 @@ class MideaHeatpump extends utils.Adapter {
             );
             return;
         }
-        this.log.info(`Modell: ${this.model.label}`);
+        this.log.info(`Model: ${this.model.label}`);
 
         this._features = {
             ibh: this.model.features.ibhStages > 0,
@@ -153,7 +186,7 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     /**
-     * Zur Laufzeit gelernte ungueltige Adressen laden.
+     * Load the invalid addresses learned at runtime.
      */
     async _loadLearnedInvalid() {
         const st = await this.getStateAsync('info.invalidAddresses');
@@ -164,17 +197,17 @@ class MideaHeatpump extends utils.Adapter {
                     arr.forEach(a => this._invalid.add(Number(a)));
                 }
             } catch {
-                // ignorieren
+                // ignore
             }
         }
     }
 
     // =====================================================================================
-    // Objekte
+    // objects
     // =====================================================================================
 
     /**
-     * Datenpunkte fuer alle Register des Modells anlegen.
+     * Create the states for all registers of the model.
      */
     async _createObjects() {
         const m = this.model;
@@ -183,7 +216,7 @@ class MideaHeatpump extends utils.Adapter {
         for (const reg of this._registers) {
             const map = m.mapping[reg.addr];
             if (map && map.stat && !map.state && !map.bits) {
-                continue; // nur intern fuer die Statistik
+                continue; // only used internally for the statistics
             }
             if (map && map.bits) {
                 for (const [bit, id, name, writable, feature] of map.bits) {
@@ -251,15 +284,15 @@ class MideaHeatpump extends utils.Adapter {
             }
         }
         const info = [
-            ['info.model', 'Gewähltes Modell', 'string', 'info.name'],
-            ['info.requests', 'Modbus-Anfragen seit Start', 'number', 'value'],
-            ['info.timeouts', 'Ausgebliebene Antworten seit Start', 'number', 'value'],
-            ['info.retriesOk', 'Davon im zweiten Versuch beantwortet', 'number', 'value'],
-            ['info.failures', 'Anfragen ohne Antwort (auch nach Wiederholung)', 'number', 'value'],
-            ['info.lastTimeout', 'Zeitpunkt der letzten ausgebliebenen Antwort', 'number', 'date'],
-            ['info.cycleMs', 'Dauer des letzten Abfragezyklus', 'number', 'value'],
-            ['info.responseMsMax', 'Längste Antwortzeit im letzten Abfragezyklus', 'number', 'value'],
-            ['info.invalidAddresses', 'Zur Laufzeit gelernte ungültige Registeradressen (JSON)', 'string', 'json'],
+            ['info.model', 'Selected model', 'string', 'info.name'],
+            ['info.requests', 'Modbus requests since start', 'number', 'value'],
+            ['info.timeouts', 'Missing answers since start', 'number', 'value'],
+            ['info.retriesOk', 'Of these answered on the second attempt', 'number', 'value'],
+            ['info.failures', 'Requests without answer (even after retry)', 'number', 'value'],
+            ['info.lastTimeout', 'Time of the last missing answer', 'number', 'date'],
+            ['info.cycleMs', 'Duration of the last poll cycle', 'number', 'value'],
+            ['info.responseMsMax', 'Longest response time in the last poll cycle', 'number', 'value'],
+            ['info.invalidAddresses', 'Invalid register addresses learned at runtime (JSON)', 'string', 'json'],
         ];
         for (const [id, name, type, role] of info) {
             await this._ensureObject(id, {
@@ -275,9 +308,9 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     /**
-     * Datenpunkt-ID fuer den Rohwert eines Registers.
+     * State ID for the raw value of a register.
      *
-     * @param {import('./lib/models/types').RegisterDef} reg - Register
+     * @param {import('./lib/models/types').RegisterDef} reg - register
      * @returns {string} relative ID
      */
     _rawId(reg) {
@@ -285,7 +318,7 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     /**
-     * Objekt (und fehlende Ordner darueber) anlegen bzw. aktualisieren – je ID nur einmal pro Start.
+     * Create or update an object (and missing folders above it), once per ID and start.
      *
      * @param {string} id - relative ID
      * @param {Partial<ioBroker.StateCommon>} common - common
@@ -303,13 +336,16 @@ class MideaHeatpump extends utils.Adapter {
                         continue;
                     }
                     this._objects.set(`#${fid}`, Promise.resolve());
-                    await this.setObjectNotExistsAsync(fid, {
+                    await this.extendObjectAsync(fid, {
                         type: 'folder',
-                        common: { name: parts[i - 1] },
+                        common: { name: translateName(FOLDER_NAMES[fid] || parts[i - 1]) },
                         native: {},
                     });
                 }
                 const c = { ...common };
+                if (c.name !== undefined) {
+                    c.name = translateName(c.name);
+                }
                 if (c.unit === undefined || c.unit === '') {
                     delete c.unit;
                 }
@@ -325,11 +361,11 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     /**
-     * Wert eines berechneten Datenpunkts schreiben (Objekt wird bei Bedarf angelegt), nur bei Aenderung.
+     * Write the value of a calculated state (the object is created if needed), only when it changed.
      *
      * @param {string} rel - relative ID
-     * @param {ioBroker.StateValue} val - Wert
-     * @param {{ name: string, unit?: string, role?: string }} meta - Beschreibung
+     * @param {ioBroker.StateValue} val - value
+     * @param {{ name: string, unit?: string, role?: string }} meta - description
      */
     _put(rel, val, meta) {
         if (val === undefined || (typeof val === 'number' && !isFinite(val))) {
@@ -343,15 +379,15 @@ class MideaHeatpump extends utils.Adapter {
         const role = meta.role || (type === 'boolean' ? 'indicator' : type === 'number' ? 'value' : 'text');
         this._ensureObject(rel, { name: meta.name, type, role, unit: meta.unit || undefined, read: true, write: false })
             .then(() => this.setStateAsync(rel, { val, ack: true }))
-            .catch(e => this.log.warn(`Datenpunkt ${rel}: ${e.message}`));
+            .catch(e => this.log.warn(`State ${rel}: ${e.message}`));
     }
 
     /**
-     * Wert eines Register-Datenpunkts schreiben (Objekt existiert bereits), nur bei Aenderung.
+     * Write the value of a register state (the object already exists), only when it changed.
      *
      * @param {string} rel - relative ID
-     * @param {ioBroker.StateValue} val - Wert
-     * @param {boolean} [force] - auch ohne Aenderung schreiben (Bestaetigung nach Schreibbefehl)
+     * @param {ioBroker.StateValue} val - value
+     * @param {boolean} [force] - write even without a change (confirmation after a write command)
      */
     _set(rel, val, force) {
         if (!force && this._last.get(rel) === val) {
@@ -359,15 +395,15 @@ class MideaHeatpump extends utils.Adapter {
         }
         this._last.set(rel, val);
         this._changed++;
-        this.setStateAsync(rel, { val, ack: true }).catch(e => this.log.warn(`Datenpunkt ${rel}: ${e.message}`));
+        this.setStateAsync(rel, { val, ack: true }).catch(e => this.log.warn(`State ${rel}: ${e.message}`));
     }
 
     // =====================================================================================
-    // Statistik: Wiederherstellen, Fremd-Datenpunkte
+    // statistics: restore, foreign states
     // =====================================================================================
 
     /**
-     * Tageswerte aus den eigenen Datenpunkten wiederherstellen.
+     * Restore the daily values from the own states.
      */
     async _restoreStatistics() {
         try {
@@ -382,12 +418,12 @@ class MideaHeatpump extends utils.Adapter {
             }
             this.stats.restore(rel);
         } catch (e) {
-            this.log.warn(`Tageswerte konnten nicht wiederhergestellt werden: ${e.message}`);
+            this.log.warn(`Could not restore the daily values: ${e.message}`);
         }
     }
 
     /**
-     * Zaehler-Datenpunkte abonnieren und Startwerte lesen.
+     * Subscribe to the meter states and read the start values.
      */
     async _subscribeMeters() {
         const cfg = this.config;
@@ -397,7 +433,7 @@ class MideaHeatpump extends utils.Adapter {
             }
             const obj = await this.getForeignObjectAsync(id);
             if (!obj) {
-                this.log.warn(`Datenpunkt ${id} existiert nicht – bitte Konfiguration prüfen`);
+                this.log.warn(`State ${id} does not exist - please check the configuration`);
                 continue;
             }
             this.subscribeForeignStates(id);
@@ -409,8 +445,8 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     /**
-     * @param {string} id - Fremd-Datenpunkt
-     * @param {ioBroker.State} state - Wert
+     * @param {string} id - foreign state
+     * @param {ioBroker.State} state - state
      */
     _onMeterState(id, state) {
         const v = Number(state.val);
@@ -428,11 +464,11 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     // =====================================================================================
-    // Verbindung und Abfrage
+    // connection and polling
     // =====================================================================================
 
     /**
-     * Verbinden und Abfrage starten (bei Fehler erneut nach 30 s).
+     * Connect and start polling (retry after 30 s on errors).
      */
     async _connectAndPoll() {
         if (this._stopped) {
@@ -445,7 +481,7 @@ class MideaHeatpump extends utils.Adapter {
         await this.setStateAsync('info.connection', { val: ok, ack: true });
         if (ok) {
             this.log.info(
-                `Verbunden mit ${this.config.connectionType === 'serial' ? this.config.serialPort : `${this.config.host}:${this.config.port}`}`,
+                `Connected to ${this.config.connectionType === 'serial' ? this.config.serialPort : `${this.config.host}:${this.config.port}`}`,
             );
             this._poll();
         } else {
@@ -454,9 +490,9 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     /**
-     * Naechsten Zyklus planen.
+     * Schedule the next cycle.
      *
-     * @param {number} ms - Wartezeit
+     * @param {number} ms - delay
      */
     _scheduleNext(ms) {
         if (this._stopped) {
@@ -469,7 +505,7 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     /**
-     * Ein Abfragezyklus.
+     * One poll cycle.
      */
     async _poll() {
         if (this._stopped) {
@@ -515,7 +551,7 @@ class MideaHeatpump extends utils.Adapter {
 
         if (!this.modbus.connected || this.modbus.stats.consecutiveFailures >= RECONNECT_AFTER_FAILURES) {
             this.log.warn(
-                `Wärmepumpe antwortet nicht (${this.modbus.stats.consecutiveFailures} Anfragen ohne Antwort) – verbinde neu`,
+                `Heat pump does not answer (${this.modbus.stats.consecutiveFailures} requests without answer) - reconnecting`,
             );
             await this.setStateAsync('info.connection', { val: false, ack: true });
             await this.modbus.disconnect();
@@ -526,15 +562,16 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     /**
-     * Einen Block lesen. Lehnt das Geraet ihn als ungueltig ab, werden seine Register einzeln gelesen
-     * und die abgelehnten Adressen gemerkt.
+     * Read a block. If the device rejects it as invalid, its registers are read one by one
+     * and the rejected addresses are remembered.
      *
-     * @param {{ start: number, qty: number, regs: import('./lib/models/types').RegisterDef[] }} b - Block
-     * @returns {Promise<boolean>} true, wenn alle Register gelesen wurden
+     * @param {{ start: number, qty: number, regs: import('./lib/models/types').RegisterDef[] }} b - block
+     * @returns {Promise<boolean>} true if all registers were read
      */
     async _readBlock(b) {
         try {
             const data = await this.modbus.readHolding(b.start, b.qty);
+            this._blockErrors.delete(`${b.start}-${b.start + b.qty - 1}`);
             if (this.config.logRawValues) {
                 this.log.debug(`Raw ${b.start}-${b.start + b.qty - 1}: ${data.join(' ')}`);
             }
@@ -548,7 +585,7 @@ class MideaHeatpump extends utils.Adapter {
         } catch (err) {
             if (err.kind === 'illegal' && b.regs.length > 1) {
                 this.log.info(
-                    `Block ${b.start}-${b.start + b.qty - 1} abgelehnt (Illegal Data Address) – lese einzeln`,
+                    `Block ${b.start}-${b.start + b.qty - 1} rejected (Illegal Data Address) - reading registers one by one`,
                 );
                 let all = true;
                 for (const reg of b.regs) {
@@ -562,22 +599,28 @@ class MideaHeatpump extends utils.Adapter {
                 const addr = b.regs[0].addr;
                 this._invalid.add(addr);
                 this.log.warn(
-                    `Register ${addr} (${b.regs[0].key}) wird vom Gerät abgelehnt und künftig nicht mehr gelesen`,
+                    `Register ${addr} (${b.regs[0].key}) is rejected by the device and will no longer be read`,
                 );
                 await this._saveLearnedInvalid();
                 return false;
             }
             if (err.kind === 'timeout') {
-                this.log.debug(`Block ${b.start}-${b.start + b.qty - 1}: keine Antwort`);
+                this.log.debug(`Block ${b.start}-${b.start + b.qty - 1}: no answer`);
             } else {
-                this.log.warn(`Block ${b.start}-${b.start + b.qty - 1}: ${err.message}`);
+                const key = `${b.start}-${b.start + b.qty - 1}`;
+                if (this._blockErrors.has(key)) {
+                    this.log.debug(`Block ${key}: ${err.message}`);
+                } else {
+                    this._blockErrors.add(key);
+                    this.log.warn(`Block ${key}: ${err.message} (repeated errors are logged at debug level)`);
+                }
             }
             return false;
         }
     }
 
     /**
-     * Gelernte ungueltige Adressen speichern.
+     * Store the learned invalid addresses.
      */
     async _saveLearnedInvalid() {
         const learned = [...this._invalid].filter(a => !this.model.invalidAddresses.includes(a)).sort((x, y) => x - y);
@@ -585,12 +628,12 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     /**
-     * Gelesenen Registerwert verteilen: Statistik, sprechende Datenpunkte, Rohwert.
+     * Distribute a register value: statistics, named states, raw value.
      *
-     * @param {import('./lib/models/types').RegisterDef} reg - Register
-     * @param {number} raw - Rohwert
-     * @param {number} value - skalierter Wert
-     * @param {boolean} [force] - auch ohne Aenderung schreiben
+     * @param {import('./lib/models/types').RegisterDef} reg - register
+     * @param {number} raw - raw value
+     * @param {number} value - scaled value
+     * @param {boolean} [force] - write even without a change
      */
     _handleValue(reg, raw, value, force) {
         this.stats.onRegister(reg.addr, value, raw);
@@ -620,10 +663,10 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     /**
-     * Nach jedem Zyklus: Statistik und Diagnose.
+     * After each cycle: statistics and diagnostics.
      *
-     * @param {number} cycleMs - Dauer
-     * @param {boolean} complete - alle Bloecke gelesen
+     * @param {number} cycleMs - duration
+     * @param {boolean} complete - all blocks read
      */
     async _afterCycle(cycleMs, complete) {
         if (!this._firstCycleDone && complete) {
@@ -645,7 +688,7 @@ class MideaHeatpump extends utils.Adapter {
     }
 
     /**
-     * Plausibilitaet des gewaehlten Modells pruefen.
+     * Check the plausibility of the selected model.
      */
     _checkModel() {
         if (this._modelChecked || !this.model.expect) {
@@ -656,14 +699,14 @@ class MideaHeatpump extends utils.Adapter {
             const got = this.stats.raw[addr];
             if (got !== undefined && got !== expected) {
                 this.log.warn(
-                    `Register ${addr} meldet ${got}, für ${this.model.label} erwartet: ${expected} – ist das richtige Modell gewählt?`,
+                    `Register ${addr} reports ${got}, expected for ${this.model.label}: ${expected} - is the right model selected?`,
                 );
             }
         }
     }
 
     /**
-     * 30-s-Takt: Statistik aktualisieren.
+     * Every 30 s: update the statistics.
      */
     _tick() {
         if (this.stats) {
@@ -672,7 +715,7 @@ class MideaHeatpump extends utils.Adapter {
         }
     }
 
-    // Schnellabfrage des Waermemengenzaehlers anfordern, solange die WP heizt oder Warmwasser macht (+ Nachlauf)
+    // request fast polling of the heat meter while the heat pump heats or makes hot water (+ follow-up time)
     _fastPoll() {
         const id = this.config.fastPollStateId;
         if (!id || !this.stats || !this.stats.mode) {
@@ -700,18 +743,18 @@ class MideaHeatpump extends utils.Adapter {
             f.on = want;
             f.sentAt = now;
             this.setForeignStateAsync(id, { val: want, ack: false }).catch(e =>
-                this.log.warn(`Schnellabfrage ${id}: ${e.message}`),
+                this.log.warn(`Fast polling ${id}: ${e.message}`),
             );
         }
     }
 
     // =====================================================================================
-    // Schreiben
+    // writing
     // =====================================================================================
 
     /**
-     * @param {string} id - Datenpunkt
-     * @param {ioBroker.State | null | undefined} state - Wert
+     * @param {string} id - state
+     * @param {ioBroker.State | null | undefined} state - state
      */
     async onStateChange(id, state) {
         if (!state) {
@@ -734,24 +777,24 @@ class MideaHeatpump extends utils.Adapter {
         try {
             await this._write(rel, target, state.val);
         } catch (e) {
-            this.log.error(`Schreiben ${rel} fehlgeschlagen: ${e.message}`);
+            this.log.error(`Writing ${rel} failed: ${e.message}`);
             await this._reread(target.reg, true);
         }
     }
 
     /**
-     * @param {string} rel - Datenpunkt
-     * @param {{ reg: import('./lib/models/types').RegisterDef, bit?: number, map?: import('./lib/models/types').MappingDef }} t - Ziel
-     * @param {ioBroker.StateValue} val - Wert
+     * @param {string} rel - state
+     * @param {{ reg: import('./lib/models/types').RegisterDef, bit?: number, map?: import('./lib/models/types').MappingDef }} t - target
+     * @param {ioBroker.StateValue} val - value
      */
     async _write(rel, t, val) {
         if (!this.modbus || !this.modbus.connected) {
-            throw new Error('keine Verbindung zur Wärmepumpe');
+            throw new Error('no connection to the heat pump');
         }
         const reg = t.reg;
         let raw;
         if (t.bit !== undefined) {
-            // Bitfeld: aktuellen Wert frisch lesen, ein Bit aendern, zurueckschreiben
+            // bit field: read the current value fresh, change one bit, write it back
             const cur = (await this.modbus.readHolding(reg.addr, 1))[0];
             const on = val === true || val === 1 || val === 'true';
             raw = on ? cur | (1 << t.bit) : cur & ~(1 << t.bit);
@@ -763,26 +806,26 @@ class MideaHeatpump extends utils.Adapter {
             const w = t.map.write;
             let num = typeof val === 'boolean' ? (val ? 1 : 0) : Number(val);
             if (!isFinite(num)) {
-                throw new Error(`ungültiger Wert ${val}`);
+                throw new Error(`invalid value ${val}`);
             }
             num = Math.round(num * 100) / 100;
             const min = w.minFrom !== undefined ? this._values[w.minFrom] : w.min;
             const max = w.maxFrom !== undefined ? this._values[w.maxFrom] : w.max;
             if ((typeof min === 'number' && num < min) || (typeof max === 'number' && num > max)) {
-                throw new Error(`Wert ${num} außerhalb ${min ?? '–'} … ${max ?? '–'}`);
+                throw new Error(`value ${num} outside ${min ?? '-'} … ${max ?? '-'}`);
             }
             raw = encode(reg, num);
         }
-        this.log.info(`Schreibe ${rel} = ${val} (Register ${reg.addr}, Rohwert ${raw})`);
+        this.log.info(`Writing ${rel} = ${val} (register ${reg.addr}, raw value ${raw})`);
         await this.modbus.writeRegister(reg.addr, raw);
         await this._reread(reg, true);
     }
 
     /**
-     * Ein Register erneut lesen und Datenpunkte bestaetigen.
+     * Read a register again and confirm the states.
      *
-     * @param {import('./lib/models/types').RegisterDef} reg - Register
-     * @param {boolean} force - auch ohne Aenderung schreiben
+     * @param {import('./lib/models/types').RegisterDef} reg - register
+     * @param {boolean} force - write even without a change
      */
     async _reread(reg, force) {
         try {
@@ -794,16 +837,16 @@ class MideaHeatpump extends utils.Adapter {
                 this.stats.update();
             }
         } catch (e) {
-            this.log.warn(`Register ${reg.addr} konnte nach dem Schreiben nicht gelesen werden: ${e.message}`);
+            this.log.warn(`Register ${reg.addr} could not be read after writing: ${e.message}`);
         }
     }
 
     // =====================================================================================
-    // Ende
+    // end
     // =====================================================================================
 
     /**
-     * @param {() => void} callback - Rueckruf
+     * @param {() => void} callback - callback
      */
     async onUnload(callback) {
         this._stopped = true;
@@ -822,9 +865,10 @@ class MideaHeatpump extends utils.Adapter {
             }
             await this.setStateAsync('info.connection', { val: false, ack: true });
         } catch {
-            // ignorieren
+            // ignore
+        } finally {
+            callback();
         }
-        callback();
     }
 }
 

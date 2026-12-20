@@ -4,14 +4,15 @@ const assert = require('node:assert');
 const { buildBlocks, decode, encode } = require('../lib/decoder');
 const { Statistics } = require('../lib/statistics');
 const { MODELS, getModel, extendModel } = require('../lib/models');
+const { lookup, LANGUAGES } = require('../lib/i18n');
 
-describe('Modelle', () => {
-    it('jedes Modell hat eindeutige Registeradressen und gueltige Zuordnungen', () => {
+describe('Models', () => {
+    it('every model has unique register addresses and valid mappings', () => {
         for (const m of MODELS) {
             const addrs = m.registers.map(r => r.addr);
-            assert.strictEqual(new Set(addrs).size, addrs.length, `${m.id}: doppelte Adressen`);
+            assert.strictEqual(new Set(addrs).size, addrs.length, `${m.id}: duplicate addresses`);
             for (const a of Object.keys(m.mapping)) {
-                assert.ok(addrs.includes(Number(a)), `${m.id}: Zuordnung fuer unbekanntes Register ${a}`);
+                assert.ok(addrs.includes(Number(a)), `${m.id}: mapping for unknown register ${a}`);
             }
             const states = [];
             for (const map of Object.values(m.mapping)) {
@@ -20,10 +21,10 @@ describe('Modelle', () => {
                 }
                 (map.bits || []).forEach(b => states.push(b[1]));
             }
-            assert.strictEqual(new Set(states).size, states.length, `${m.id}: doppelte Datenpunkte`);
+            assert.strictEqual(new Set(states).size, states.length, `${m.id}: duplicate states`);
         }
     });
-    it('extendModel ueberschreibt einzelne Register und Zuordnungen', () => {
+    it('extendModel overrides single registers and mappings', () => {
         const base = getModel('midea-mhc-v8wd2rn7');
         const m = extendModel(base, { id: 'x', label: 'X', expect: { 123: 12 }, mapping: { 269: null } });
         assert.strictEqual(m.expect[123], 12);
@@ -32,9 +33,9 @@ describe('Modelle', () => {
     });
 });
 
-describe('Lesebloecke', () => {
+describe('Read blocks', () => {
     const r = (addr, type = 'U16') => ({ addr, key: `r${addr}`, type, group: 'live', desc: '' });
-    it('fasst zusammenhaengende Register zusammen, auch 32 Bit', () => {
+    it('merges contiguous registers, including 32 bit', () => {
         const b = buildBlocks([r(143, 'U32'), r(145, 'U32'), r(148), r(150)], {
             maxGap: 0,
             maxQty: 60,
@@ -49,7 +50,7 @@ describe('Lesebloecke', () => {
             ],
         );
     });
-    it('ueberbrueckt Luecken nur bis maxGap und nie ueber ungueltige Adressen', () => {
+    it('bridges gaps only up to maxGap and never across invalid addresses', () => {
         const regs = [r(210), r(212), r(213), r(215), r(216)];
         assert.deepStrictEqual(
             buildBlocks(regs, { maxGap: 2, maxQty: 60, invalid: new Set() }).map(x => [x.start, x.qty]),
@@ -63,14 +64,14 @@ describe('Lesebloecke', () => {
             ],
         );
     });
-    it('dekodiert Vorzeichen, 32 Bit und Faktor', () => {
+    it('decodes sign, 32 bit and factor', () => {
         assert.strictEqual(decode(r(107, 'S16'), [65531], 107).value, -5);
         assert.strictEqual(decode({ ...r(143, 'U32'), factor: 0.01 }, [1, 34464], 143).value, 1000);
         assert.strictEqual(encode(r(11, 'S16'), -3), 65533);
     });
 });
 
-describe('Statistik', () => {
+describe('Statistics', () => {
     function make() {
         const out = {};
         const s = new Statistics({ heatMeter: true }, (rel, val) => {
@@ -78,17 +79,17 @@ describe('Statistik', () => {
         });
         return { s, out };
     }
-    it('ordnet Stromverbrauch der Betriebsart zu, Standby ist der Rest', () => {
+    it('assigns electricity consumption to the operating mode, standby is the rest', () => {
         const { s, out } = make();
         s.onRegister(198, 0, 0);
         s.onMeter(100);
         s.setReady();
         s.update();
-        s.onRegister(198, 16, 16); // Heizen
+        s.onRegister(198, 16, 16); // heating
         s.onMeter(101.5);
-        s.onRegister(198, 32, 32); // Warmwasser
+        s.onRegister(198, 32, 32); // hot water
         s.onMeter(102);
-        s.onRegister(198, 0, 0); // Standby
+        s.onRegister(198, 0, 0); // standby
         s.onMeter(102.2);
         s.update();
         assert.strictEqual(out['Stromverbrauch.Heizen_heute'], 1.5);
@@ -96,7 +97,7 @@ describe('Statistik', () => {
         assert.strictEqual(out['Stromverbrauch.Gesamt_heute'], 2.2);
         assert.strictEqual(out['Stromverbrauch.Standby_heute'], 0.2);
     });
-    it('verwirft einen einzelnen kleineren Zaehlerwert (Lesefehler)', () => {
+    it('discards a single smaller meter value (read error)', () => {
         const { s, out } = make();
         s.onMeter(100);
         s.setReady();
@@ -105,7 +106,7 @@ describe('Statistik', () => {
         s.update();
         assert.strictEqual(out['Stromverbrauch.Gesamt_heute'], 0);
     });
-    it('zaehlt Verdichterstarts und ordnet sie der Betriebsart zu', () => {
+    it('counts compressor starts and assigns them to the operating mode', () => {
         const { s, out } = make();
         s.onRegister(100, 0, 0);
         s.setReady();
@@ -117,7 +118,7 @@ describe('Statistik', () => {
         assert.strictEqual(out['Verdichter.Heizen.Starts_heute'], 1);
         assert.strictEqual(out['Verdichter.laeuft'], true);
     });
-    it('erkennt eine Desinfektion an der Speichertemperatur', () => {
+    it('detects a disinfection from the tank temperature', () => {
         const { s, out } = make();
         s.setReady();
         s.onRegister(4, 50, 50);
@@ -132,7 +133,7 @@ describe('Statistik', () => {
         assert.strictEqual(out['Desinfektion.Letzte_T5_max'], 66);
         assert.strictEqual(out['Desinfektion.Letzte_Ziel_erreicht'], true);
     });
-    it('Soll-Vorlauf: Heizkurve (Reg. 136) oder fester Wert (Reg. 11)', () => {
+    it('flow setpoint: heating curve (reg. 136) or fixed value (reg. 11)', () => {
         const { s, out } = make();
         s.onRegister(11, 37, 37);
         s.onRegister(136, 33, 33);
@@ -143,7 +144,7 @@ describe('Statistik', () => {
         s.update();
         assert.strictEqual(out['Temperaturen.Vorlauf_Soll'], 37);
     });
-    it('Heizstab: Leistung aus Stufen und konfigurierter Leistung', () => {
+    it('backup heater: power from stages and configured power', () => {
         const { s, out } = make();
         s.onRegister(250, 3000, 30);
         s.onRegister(251, 3000, 30);
@@ -151,7 +152,7 @@ describe('Statistik', () => {
         assert.strictEqual(out['Heizstab.Leistung_aktuell'], 6000);
         assert.strictEqual(out['Status.Heizstab_laeuft'], true);
     });
-    it('Tageswechsel schreibt gestern-Werte und setzt heute zurueck', () => {
+    it('day change writes yesterday values and resets today', () => {
         const { s, out } = make();
         const day1 = new Date(2026, 10, 14, 23, 59).getTime();
         const day2 = new Date(2026, 10, 15, 0, 1).getTime();
@@ -166,7 +167,7 @@ describe('Statistik', () => {
         assert.strictEqual(out['Stromverbrauch.Gesamt_heute'], 0);
         assert.strictEqual(out['Stromverbrauch.Intern.Datum'], '2026-11-15');
     });
-    it('stellt Tageswerte nach Neustart wieder her', () => {
+    it('restores daily values after a restart', () => {
         const { s, out } = make();
         const today = new Date();
         const pad = n => String(n).padStart(2, '0');
@@ -186,5 +187,80 @@ describe('Statistik', () => {
         assert.strictEqual(out['Stromverbrauch.Gesamt_heute'], 4);
         assert.strictEqual(out['Stromverbrauch.Standby_heute'], 1);
         assert.strictEqual(out['Verdichter.Starts_heute'], 4);
+    });
+});
+
+describe('Translations of object names', () => {
+    it('every object name has all languages', () => {
+        /** @type {string[]} */
+        const names = [];
+        for (const m of MODELS) {
+            for (const map of Object.values(m.mapping)) {
+                if (map.state) {
+                    names.push(map.name);
+                }
+                (map.bits || []).forEach(b => names.push(b[2]));
+            }
+        }
+        const s = new Statistics({ heatMeter: true }, (_rel, _val, name) => names.push(name));
+        const day1 = new Date(2026, 10, 14, 23, 0).getTime();
+        const day2 = new Date(2026, 10, 15, 0, 1).getTime();
+        s.onMeter(100);
+        s.onHeatMeter(300);
+        s.setReady();
+        s.update(day1);
+        for (const [mode, kwh] of [
+            [16, 101],
+            [32, 102],
+        ]) {
+            s.onRegister(198, mode, mode);
+            s.onRegister(100, 40, 40);
+            s.onMeter(kwh);
+            s.update(day1);
+            s.onRegister(100, 0, 0);
+        }
+        s.onRegister(250, 3000, 30);
+        s.onRegister(129, 1, 1);
+        s.update(day2);
+        names.push(
+            'Operation',
+            'Disinfection',
+            'Settings',
+            'Service menu',
+            'Functions',
+            'Heating curve',
+            'Backup heater',
+            'Internal',
+            'Device info',
+            'Raw registers',
+            'Status',
+            'Control',
+            'Electricity consumption',
+            'Daily values',
+            'Heating',
+            'Hot water',
+            'HP internal',
+            'Temperatures',
+            'Compressor',
+            'Selected model',
+            'Modbus requests since start',
+            'Missing answers since start',
+            'Of these answered on the second attempt',
+            'Requests without answer (even after retry)',
+            'Time of the last missing answer',
+            'Duration of the last poll cycle',
+            'Longest response time in the last poll cycle',
+            'Invalid register addresses learned at runtime (JSON)',
+        );
+        const missing = [];
+        for (const name of new Set(names)) {
+            const t = lookup(name);
+            for (const lang of LANGUAGES) {
+                if (!t || !t[lang]) {
+                    missing.push(`${name} (${lang})`);
+                }
+            }
+        }
+        assert.deepStrictEqual(missing, []);
     });
 });
