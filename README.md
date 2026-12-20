@@ -88,6 +88,12 @@ iob add midea-heatpump
 ```
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- Missing folder objects above existing states (e.g. `Desinfektion`) are created at start
+
+
 ### 0.4.2 (2026-12-20)
 
 - The old name of `Verdichter.Warmwasser.Laufzeit_je_Start_min_gestern` is now translated at start as well

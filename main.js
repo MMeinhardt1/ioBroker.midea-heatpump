@@ -374,6 +374,33 @@ class MideaHeatpump extends utils.Adapter {
         if (count) {
             this.log.info(`Translated the names of ${count} existing objects`);
         }
+        await this._createMissingFolders(list.rows.map(r => r.id.slice(prefix.length)));
+    }
+
+    /**
+     * Create missing folder objects above existing states. States created by older versions or by the
+     * migration script may have no parent folder, e.g. Desinfektion.* that is only written after a disinfection.
+     *
+     * @param {string[]} ids - relative IDs of all existing objects of this instance
+     */
+    async _createMissingFolders(ids) {
+        const existing = new Set(ids);
+        for (const id of ids) {
+            const parts = id.split('.');
+            for (let i = 1; i < parts.length; i++) {
+                const fid = parts.slice(0, i).join('.');
+                if (existing.has(fid)) {
+                    continue;
+                }
+                existing.add(fid);
+                await this.extendObjectAsync(fid, {
+                    type: 'folder',
+                    common: { name: translateName(FOLDER_NAMES[fid] || parts[i - 1]) },
+                    native: {},
+                });
+                this.log.debug(`Created missing folder ${fid}`);
+            }
+        }
     }
 
     /**

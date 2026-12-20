@@ -122,6 +122,18 @@ tests.integration(path.join(__dirname, '..'), {
                     },
                 });
                 // objects of a version before 0.4.0 with German names
+                await harness.objects.setObjectAsync('midea-heatpump.0.Desinfektion.Letzte_T5_max', {
+                    type: 'state',
+                    common: {
+                        name: 'Desinfektion: höchste Speichertemperatur',
+                        type: 'number',
+                        role: 'value.temperature',
+                        read: true,
+                        write: false,
+                        unit: '°C',
+                    },
+                    native: {},
+                });
                 await harness.objects.setObjectAsync('midea-heatpump.0.Stromverbrauch', {
                     type: 'folder',
                     common: { name: 'Stromverbrauch' },
@@ -158,6 +170,12 @@ tests.integration(path.join(__dirname, '..'), {
                     const s = await harness.states.getStateAsync(ns + id);
                     return s ? s.val : undefined;
                 };
+                // a missing parent folder is created
+                {
+                    const f = await harness.objects.getObjectAsync('midea-heatpump.0.Desinfektion');
+                    assert.strictEqual(f && f.type, 'folder');
+                    assert.strictEqual(f.common.name.en, 'Disinfection');
+                }
                 // German names of the old version are translated at start
                 {
                     const o = await harness.objects.getObjectAsync('midea-heatpump.0.Stromverbrauch');
