@@ -88,8 +88,7 @@ iob add midea-heatpump
 ```
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 0.4.1 (2026-12-20)
 
 - The old name of `Verdichter.Warmwasser.Laufzeit_je_Start_min_gestern` is now translated at start as well
 
