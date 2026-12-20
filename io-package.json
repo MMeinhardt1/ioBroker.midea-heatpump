@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "midea-heatpump",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "news": {
+      "0.4.2": {
+        "en": "The old name of `Verdichter.Warmwasser.Laufzeit_je_Start_min_gestern` is now translated at start as well\n`Temperaturen.Spreizung` has a translated name",
+        "de": "Der alte Name `Verdichter.Warmwasser.Laufzeit_JE_Start_Min_Gestern` wird jetzt auch am Start übersetzt\n`Temperaturen.Spreizung` hat einen Namen",
+        "ru": "Старое название `verdichter.warmwasser.laufzeit_je_start_min_gestern` теперь также переводится при запуске\nУ `Температура.Спрейзунг` есть переведенное название",
+        "pt": "O antigo nome de `verdichter.warmwasser.laufzeit_je_start_min_gestern` também é traduzido\n`Temperaturen.Spreizung` traduziu",
+        "nl": "De oude naam van `Verdichter.Warmwasser.Laufzeit_je_start_min_gestern` is nu ook in het begin vertaald\n`Temperaturen.Spreizung` heeft een vertaalde naam",
+        "fr": "L'ancien nom de « Verdichter.Warmwasser.Laufzeit_Je_Start_Min_Gestern » est désormais traduit au début\n`Temperaturen.Spreizung` a un nom traduit",
+        "it": "Anche il vecchio nome di `verdichter.warmwasser.laufzeit_je_start_min_gestern` è ora tradotto\n`Temperaturen.Spreizung` ha un nome tradotto",
+        "es": "El antiguo nombre de `Verdichter.Warmwasser.Laufzeit_je_Start_min_Gestern` también se traduce al principio\n`Temperatura.Spreizung` tiene un nombre traducido",
+        "pl": "Stara nazwa `verdichter.warmwasser.laufzeit_je_start_min_gestern` jest teraz tłumaczona również na początku\n`Temperaturen.Spreizung` ma przetłumaczoną nazwę",
+        "uk": "Стара назва `Verdichter.Warmwasser.laufzeit_je_START_MIN_GESTERN` тепер перекладається також на старті\n`Temperaturen.Spreizung` має перекладену назву",
+        "zh-cn": "“verdichter.warmwasser.laufzeit_je_start_min_Gestern” 的旧名字现在一开始也被翻译了\n`Temperaturen.Spreizung`有一个翻译后的名字"
+      },
       "0.4.1": {
         "en": "Existing objects with the German names of older versions are translated once at start (no need to wait for the next daily or monthly value)\nStates of features that are disabled in the configuration (backup heater TBH, zone 2) are deleted\n`info` and `info.connection` have translated names",
         "de": "Objekte mit deutschen Namen älterer Versionen werden einmalig übersetzt (kein Warten auf den nächsten Tages- oder Monatswert)\nIn der Konfiguration deaktivierte Funktionen (Standheizung TBH, Zone 2) werden gelöscht\n`info` und `info.connection` haben Namen übersetzt",
@@ -80,19 +93,6 @@
         "pl": "Szczegółowe logowanie debug (czas odpowiedzi na zapytanie, podsumowanie cyklu, opcjonalny zrzut surowych rejestrów), nowy stan info.responseMsMax, walidacja IP/hosta w panelu i przy starcie, nowe instancje startują wyłączone",
         "uk": "Детальне налагоджувальне журналювання (час відповіді на кожен запит, підсумок циклу, необов’язковий дамп необроблених регістрів), новий стан info.responseMsMax, перевірка IP/хоста в адмінці та під час запуску, нові екземпляри створюються вимкненими",
         "zh-cn": "详细调试日志（每次请求的响应时间、周期摘要、可选原始寄存器转储），新状态 info.responseMsMax，在管理界面和启动时校验 IP/主机，新实例默认禁用"
-      },
-      "0.1.0": {
-        "en": "initial release: Midea MHC-V8WD2RN7, statistics, write support",
-        "de": "Erstveröffentlichung: Midea MHC-V8WD2RN7, Statistik, Schreibzugriff",
-        "ru": "первый выпуск: Midea MHC-V8WD2RN7, статистика, поддержка записи",
-        "pt": "versão inicial: Midea MHC-V8WD2RN7, estatísticas, suporte de escrita",
-        "nl": "eerste versie: Midea MHC-V8WD2RN7, statistieken, schrijfondersteuning",
-        "fr": "première version : Midea MHC-V8WD2RN7, statistiques, prise en charge de l’écriture",
-        "it": "prima versione: Midea MHC-V8WD2RN7, statistiche, supporto alla scrittura",
-        "es": "versión inicial: Midea MHC-V8WD2RN7, estadísticas, soporte de escritura",
-        "pl": "pierwsze wydanie: Midea MHC-V8WD2RN7, statystyki, obsługa zapisu",
-        "uk": "перший випуск: Midea MHC-V8WD2RN7, статистика, підтримка запису",
-        "zh-cn": "首个版本：Midea MHC-V8WD2RN7，统计，写入支持"
       }
     },
     "titleLang": {
