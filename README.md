@@ -88,11 +88,12 @@ iob add midea-heatpump
 ```
 
 ## Changelog
-### 0.4.1 (2026-12-20)
+
+### **WORK IN PROGRESS**
 
 - The old name of `Verdichter.Warmwasser.Laufzeit_je_Start_min_gestern` is now translated at start as well
 
-### **WORK IN PROGRESS**
+### 0.4.1 (2026-12-20)
 
 - Existing objects with the German names of older versions are translated once at start (no need to wait for the next daily or monthly value)
 - States of features that are disabled in the configuration (backup heater TBH, zone 2) are deleted
