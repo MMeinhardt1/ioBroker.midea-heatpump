@@ -419,6 +419,18 @@
         "uk": "Налаштована потужність ТЕНа бака TBH",
         "zh-cn": "水箱电加热 TBH 配置功率"
     },
+    "Connection to the heat pump": {
+        "de": "Verbindung zur Wärmepumpe",
+        "ru": "Соединение с тепловым насосом",
+        "pt": "Ligação à bomba de calor",
+        "nl": "Verbinding met de warmtepomp",
+        "fr": "Connexion à la pompe à chaleur",
+        "it": "Connessione alla pompa di calore",
+        "es": "Conexión con la bomba de calor",
+        "pl": "Połączenie z pompą ciepła",
+        "uk": "З'єднання з тепловим насосом",
+        "zh-cn": "与热泵的连接"
+    },
     "Control": {
         "de": "Steuerung",
         "ru": "Управление",
@@ -1882,6 +1894,18 @@
         "pl": "Ciepła woda: doładowanie, gdy zasobnik jest o tyle poniżej wartości zadanej (dT5_ON)",
         "uk": "ГВП: догрів, коли бак нижче уставки на стільки (dT5_ON)",
         "zh-cn": "热水：水箱低于设定值此差值时补热 (dT5_ON)"
+    },
+    "Information": {
+        "de": "Information",
+        "ru": "Информация",
+        "pt": "Informação",
+        "nl": "Informatie",
+        "fr": "Informations",
+        "it": "Informazioni",
+        "es": "Información",
+        "pl": "Informacje",
+        "uk": "Інформація",
+        "zh-cn": "信息"
     },
     "Internal": {
         "de": "Intern",

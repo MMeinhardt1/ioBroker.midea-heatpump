@@ -190,7 +190,19 @@
       "_id": "info",
       "type": "channel",
       "common": {
-        "name": "Information"
+        "name": {
+          "en": "Information",
+          "de": "Information",
+          "ru": "Информация",
+          "pt": "Informação",
+          "nl": "Informatie",
+          "fr": "Informations",
+          "it": "Informazioni",
+          "es": "Información",
+          "pl": "Informacje",
+          "uk": "Інформація",
+          "zh-cn": "信息"
+        }
       },
       "native": {}
     },
@@ -199,7 +211,19 @@
       "type": "state",
       "common": {
         "role": "indicator.connected",
-        "name": "Verbindung zur Wärmepumpe",
+        "name": {
+          "en": "Connection to the heat pump",
+          "de": "Verbindung zur Wärmepumpe",
+          "ru": "Соединение с тепловым насосом",
+          "pt": "Ligação à bomba de calor",
+          "nl": "Verbinding met de warmtepomp",
+          "fr": "Connexion à la pompe à chaleur",
+          "it": "Connessione alla pompa di calore",
+          "es": "Conexión con la bomba de calor",
+          "pl": "Połączenie z pompą ciepła",
+          "uk": "З'єднання з тепловим насосом",
+          "zh-cn": "与热泵的连接"
+        },
         "type": "boolean",
         "read": true,
         "write": false,

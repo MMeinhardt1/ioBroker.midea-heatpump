@@ -9,19 +9,19 @@ Read this file completely before you change anything. ioBroker changes faster th
 - Language: JavaScript (CommonJS), type-checked with TypeScript and JSDoc comments.
 - Minimum Node.js version: 22. Do not use APIs that are newer.
 
-| Path                                     | Purpose                                                                                                    |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `io-package.json`                        | ioBroker metadata: name, titles, news, dependencies, default config (`native`), objects created on install |
-| `package.json`                           | npm metadata, dependencies and scripts                                                                     |
-| `main.js`                                | Adapter code, starts in `onReady()`                                                                        |
-| `lib/adapter-config.d.ts`                | Types of `this.config`, keep them in sync with `native` in `io-package.json`                               |
-| `admin/jsonConfig.json`                  | Settings UI (jsonConfig), texts in `admin/i18n/<lang>.json`                                                |
-| `lib/`                                   | Modules: connection, decoding, models, statistics, `i18n.js` + `names.json` (translated object names)      |
-| `test/`                                  | Package, unit and integration tests (with a simulator)                                                     |
-| `tools/`                                 | One-time migration scripts for the ioBroker javascript adapter (not part of the npm package)               |
-| `DEVELOPMENT.md`                         | Developer documentation, release steps                                                                     |
-| `docs/de/`                               | German documentation                                                                                       |
-| `.github/workflows/test-and-release.yml` | CI: checks, tests on all supported Node.js versions and OSes, GitHub release (no npm publishing yet)       |
+| Path                                     | Purpose                                                                                                                                                           |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `io-package.json`                        | ioBroker metadata: name, titles, news, dependencies, default config (`native`), objects created on install                                                        |
+| `package.json`                           | npm metadata, dependencies and scripts                                                                                                                            |
+| `main.js`                                | Adapter code, starts in `onReady()`                                                                                                                               |
+| `lib/adapter-config.d.ts`                | Types of `this.config`, keep them in sync with `native` in `io-package.json`                                                                                      |
+| `admin/jsonConfig.json`                  | Settings UI (jsonConfig), texts in `admin/i18n/<lang>.json`                                                                                                       |
+| `lib/`                                   | Modules: connection, decoding, models, statistics, `i18n.js` + `names.json` (translated object names), `legacy-names.json` (old German names, used once at start) |
+| `test/`                                  | Package, unit and integration tests (with a simulator)                                                                                                            |
+| `tools/`                                 | One-time migration scripts for the ioBroker javascript adapter (not part of the npm package)                                                                      |
+| `DEVELOPMENT.md`                         | Developer documentation, release steps                                                                                                                            |
+| `docs/de/`                               | German documentation                                                                                                                                              |
+| `.github/workflows/test-and-release.yml` | CI: checks, tests on all supported Node.js versions and OSes, GitHub release (no npm publishing yet)                                                              |
 
 ## Commands
 

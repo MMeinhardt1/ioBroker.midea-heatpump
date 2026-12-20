@@ -121,6 +121,36 @@ tests.integration(path.join(__dirname, '..'), {
                         allowWrite: true,
                     },
                 });
+                // objects of a version before 0.4.0 with German names
+                await harness.objects.setObjectAsync('midea-heatpump.0.Stromverbrauch', {
+                    type: 'folder',
+                    common: { name: 'Stromverbrauch' },
+                    native: {},
+                });
+                await harness.objects.setObjectAsync('midea-heatpump.0.Stromverbrauch.Heizen_gestern', {
+                    type: 'state',
+                    common: {
+                        name: 'Stromverbrauch Heizen gestern',
+                        type: 'number',
+                        role: 'value',
+                        read: true,
+                        write: false,
+                        unit: 'kWh',
+                    },
+                    native: {},
+                });
+                await harness.objects.setObjectAsync('midea-heatpump.0.Einstellungen.T4_TBH_ON', {
+                    type: 'state',
+                    common: {
+                        name: 'TBH ab Außentemperatur',
+                        type: 'number',
+                        role: 'value',
+                        read: true,
+                        write: false,
+                        unit: '°C',
+                    },
+                    native: {},
+                });
                 await harness.startAdapterAndWait();
                 await new Promise(r => setTimeout(r, 12_000));
                 const ns = 'midea-heatpump.0.';
@@ -128,6 +158,19 @@ tests.integration(path.join(__dirname, '..'), {
                     const s = await harness.states.getStateAsync(ns + id);
                     return s ? s.val : undefined;
                 };
+                // German names of the old version are translated at start
+                {
+                    const o = await harness.objects.getObjectAsync('midea-heatpump.0.Stromverbrauch');
+                    assert.strictEqual(o.common.name.en, 'Electricity consumption');
+                    assert.strictEqual(o.common.name.de !== undefined, true);
+                }
+                {
+                    const o = await harness.objects.getObjectAsync('midea-heatpump.0.Stromverbrauch.Heizen_gestern');
+                    assert.strictEqual(o.common.name.en, 'Electricity consumption heating yesterday');
+                    assert.strictEqual(o.common.name.de !== undefined, true);
+                }
+                // disabled feature (no TBH configured): the old state is removed
+                assert.strictEqual(await harness.objects.getObjectAsync(`${ns}Einstellungen.T4_TBH_ON`), null);
                 assert.strictEqual(await get('info.connection'), true, 'connected');
                 assert.ok((await get('info.responseMsMax')) >= 0, 'response time state');
                 assert.strictEqual(await get('Temperaturen.Aussen'), -5);

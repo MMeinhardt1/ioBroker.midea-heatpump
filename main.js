@@ -12,6 +12,9 @@ const { getModel } = require('./lib/models');
 const { Statistics } = require('./lib/statistics');
 const { translateName } = require('./lib/i18n');
 
+/** German names of versions before 0.4.0 -> English names, used once by _migrateNames() */
+const LEGACY_NAMES = /** @type {Record<string, string>} */ (require('./lib/legacy-names.json'));
+
 /** English names of the folders (state IDs stay German for compatibility), translated via lib/names.json */
 const FOLDER_NAMES = /** @type {Record<string, string>} */ ({
     Betrieb: 'Operation',
@@ -147,6 +150,8 @@ class MideaHeatpump extends utils.Adapter {
         await this._loadLearnedInvalid();
 
         await this._createObjects();
+        await this._migrateNames();
+        await this._removeDisabledFeatureObjects();
 
         this.stats = new Statistics(
             {
@@ -315,6 +320,60 @@ class MideaHeatpump extends utils.Adapter {
      */
     _rawId(reg) {
         return `Register.${String(reg.addr).padStart(3, '0')}_${reg.key}`;
+    }
+
+    /**
+     * Delete states of features that are disabled in the configuration (e.g. created earlier while the
+     * feature was enabled). The states of an enabled feature are created by _createObjects().
+     */
+    async _removeDisabledFeatureObjects() {
+        /** @type {string[]} */
+        const ids = [];
+        for (const map of Object.values(this.model.mapping)) {
+            if (map.state && map.feature && !this._features[map.feature]) {
+                ids.push(map.state);
+            }
+            for (const [, id, , , feature] of map.bits || []) {
+                if (feature && !this._features[feature]) {
+                    ids.push(id);
+                }
+            }
+        }
+        for (const id of ids) {
+            if (await this.getObjectAsync(id)) {
+                await this.delObjectAsync(id);
+                this.log.info(`Removed ${id}, the feature is disabled in the configuration`);
+            }
+        }
+    }
+
+    /**
+     * Versions before 0.4.0 created objects with German names (plain strings). Replace them once with the
+     * English name translated into all languages. Names that are already translated or were changed by the
+     * user are not touched.
+     */
+    async _migrateNames() {
+        const prefix = `${this.namespace}.`;
+        const list = await this.getObjectListAsync({ startkey: prefix, endkey: `${prefix}\u9999` });
+        let count = 0;
+        for (const row of list.rows) {
+            const obj = row.value;
+            const name = obj && obj.common ? obj.common.name : undefined;
+            if (typeof name !== 'string') {
+                continue;
+            }
+            const rel = row.id.slice(prefix.length);
+            const en = (obj.type === 'folder' && FOLDER_NAMES[rel]) || LEGACY_NAMES[name] || name;
+            const translated = translateName(en);
+            if (translated === name) {
+                continue;
+            }
+            await this.extendObjectAsync(rel, { common: { name: translated } });
+            count++;
+        }
+        if (count) {
+            this.log.info(`Translated the names of ${count} existing objects`);
+        }
     }
 
     /**
