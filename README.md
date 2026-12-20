@@ -88,11 +88,9 @@ iob add midea-heatpump
 ```
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 0.4.3 (2026-12-20)
 
 - Missing folder objects above existing states (e.g. `Desinfektion`) are created at start
-
 
 ### 0.4.2 (2026-12-20)
 

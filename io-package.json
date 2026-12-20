@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "midea-heatpump",
-    "version": "0.4.2",
+    "version": "0.4.3",
     "news": {
+      "0.4.3": {
+        "en": "Missing folder objects above existing states (e.g. `Desinfektion`) are created at start",
+        "de": "Fehlende Ordnerobjekte über Status (z. B. `Desinfektion`) werden zu Beginn erstellt",
+        "ru": "Недостающие объекты папок, превышающие существующие состояния (например, «Дезинфекция»), создаются при запуске",
+        "pt": "Objetos de pasta ausentes acima do estado atual (ex. `Desinfecção`) são criados no início",
+        "nl": "Ontbrekende mapobjecten boven bestaande staten (bijv. `Desinfectie`) worden bij het begin aangemaakt",
+        "fr": "Les objets de dossier manquants au-dessus de leur état (par exemple « Desinfektion ») sont créés au début",
+        "it": "Gli oggetti cartella mancanti (ad es. `Desinfektion`) vengono creati all'avvio",
+        "es": "Los objetos de carpeta que faltan por encima de los estados (por ejemplo, «Desinfección») se crean al principio",
+        "pl": "Brakujące obiekty folderów powyżej istniejących stanów (np. „Deinfekcja”) są tworzone na początku",
+        "uk": "Відсутні об'єкти папок над існуючими станами (наприклад, `Дезінфекція`) створюються на початку",
+        "zh-cn": "在开始时会创建高于现有状态（例如 “Desinfektion”）的缺失文件夹对象"
+      },
       "0.4.2": {
         "en": "The old name of `Verdichter.Warmwasser.Laufzeit_je_Start_min_gestern` is now translated at start as well\n`Temperaturen.Spreizung` has a translated name",
         "de": "Der alte Name `Verdichter.Warmwasser.Laufzeit_JE_Start_Min_Gestern` wird jetzt auch am Start übersetzt\n`Temperaturen.Spreizung` hat einen Namen",
@@ -80,19 +93,6 @@
         "pl": "Tłumaczenia interfejsu administracyjnego i tekstów adaptera na wszystkie obsługiwane języki (wcześniej tylko angielski i niemiecki)",
         "uk": "Переклади інтерфейсу адміністрування та текстів адаптера всіма підтримуваними мовами (раніше лише англійська та німецька)",
         "zh-cn": "为所有支持的语言翻译管理界面和适配器文本（此前仅有英语和德语）"
-      },
-      "0.2.0": {
-        "en": "Detailed debug logging (response time per request, cycle summary, optional raw register dump), new state info.responseMsMax, IP/host validation in admin and at start-up, new instances start disabled",
-        "de": "Ausführliches Debug-Log (Antwortzeit je Anfrage, Zusammenfassung je Zyklus, optional Rohwerte), neuer Datenpunkt info.responseMsMax, Prüfung der IP-Adresse im Admin und beim Start, neue Instanzen starten deaktiviert",
-        "ru": "Подробное отладочное журналирование (время ответа на каждый запрос, сводка цикла, необязательный дамп необработанных регистров), новое состояние info.responseMsMax, проверка IP/хоста в админке и при запуске, новые экземпляры создаются отключёнными",
-        "pt": "Registo de depuração detalhado (tempo de resposta por pedido, resumo do ciclo, despejo opcional de registos brutos), novo estado info.responseMsMax, validação de IP/host na administração e no arranque, novas instâncias iniciam desativadas",
-        "nl": "Uitgebreide debug-logging (responstijd per verzoek, cyclussamenvatting, optionele dump van ruwe registers), nieuwe toestand info.responseMsMax, IP/host-controle in de beheerder en bij de start, nieuwe instanties starten uitgeschakeld",
-        "fr": "Journalisation de débogage détaillée (temps de réponse par requête, résumé de cycle, vidage optionnel des registres bruts), nouvel état info.responseMsMax, validation IP/hôte dans l’administration et au démarrage, les nouvelles instances démarrent désactivées",
-        "it": "Log di debug dettagliato (tempo di risposta per richiesta, riepilogo del ciclo, dump opzionale dei registri grezzi), nuovo stato info.responseMsMax, validazione IP/host nell’amministrazione e all’avvio, le nuove istanze partono disattivate",
-        "es": "Registro de depuración detallado (tiempo de respuesta por solicitud, resumen del ciclo, volcado opcional de registros brutos), nuevo estado info.responseMsMax, validación de IP/host en la administración y al iniciar, las nuevas instancias se crean desactivadas",
-        "pl": "Szczegółowe logowanie debug (czas odpowiedzi na zapytanie, podsumowanie cyklu, opcjonalny zrzut surowych rejestrów), nowy stan info.responseMsMax, walidacja IP/hosta w panelu i przy starcie, nowe instancje startują wyłączone",
-        "uk": "Детальне налагоджувальне журналювання (час відповіді на кожен запит, підсумок циклу, необов’язковий дамп необроблених регістрів), новий стан info.responseMsMax, перевірка IP/хоста в адмінці та під час запуску, нові екземпляри створюються вимкненими",
-        "zh-cn": "详细调试日志（每次请求的响应时间、周期摘要、可选原始寄存器转储），新状态 info.responseMsMax，在管理界面和启动时校验 IP/主机，新实例默认禁用"
       }
     },
     "titleLang": {
