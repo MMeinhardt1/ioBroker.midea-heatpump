@@ -45,6 +45,8 @@ export interface ModelDef {
     id: string;
     label: string;
     manufacturer: string;
+    /** refrigerant, one of the tables in lib/refrigerants/ */
+    refrigerant: 'R290' | 'R32';
     /** register table (already merged with extensions) */
     registers: RegisterDef[];
     mapping: Record<number, MappingDef>;

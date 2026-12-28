@@ -28,6 +28,21 @@ the unit test "Translations of object names" fails if a language is missing.
 2. Add the model to `lib/models/index.js`.
 3. Add it to the dropdown in `admin/jsonConfig.json`.
 
+## Refrigerant tables
+
+`lib/refrigerant.js` calculates the refrigerant cycle (condensing and evaporating temperature, superheat,
+subcooling, enthalpies, cycle COP) from tables in `lib/refrigerants/<name>.json`. The tables are generated from
+[CoolProp](http://www.coolprop.org/) and committed:
+
+```bash
+pip install CoolProp
+python3 tools/generate-refrigerant-tables.py
+```
+
+Supported: R290 and R32. To add a refrigerant, add it to `REFRIGERANTS` in the script and to `LOADERS` in
+`lib/refrigerant.js`, then add reference values to `test/refrigerant.js`. Each model names its refrigerant in
+`refrigerant`. R32 is checked against CoolProp only, not against a real unit yet.
+
 ## Release
 
 Releases are made with [`@alcalzone/release-script`](https://github.com/AlCalzone/release-script)
