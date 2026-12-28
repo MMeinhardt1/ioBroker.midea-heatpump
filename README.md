@@ -84,10 +84,17 @@ The states under `info.*` (requests, timeouts, retries, cycle duration, slowest 
 
 ```bash
 iob url https://github.com/MMeinhardt1/ioBroker.midea-heatpump
-iob add midea-heatpump
 ```
 
+Then add an instance in ioBroker Admin under Adapters. The adapter is not listed in the official ioBroker repository yet.
+
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- Dev: refrigerant tables (R290, R32) and calculation of the refrigerant cycle, not used by the adapter yet
+- Docs: installation without `iob add`, the adapter is not in the official repository yet
+
 ### 0.4.3 (2026-12-20)
 
 - Missing folder objects above existing states (e.g. `Desinfektion`) are created at start
