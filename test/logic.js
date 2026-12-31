@@ -224,7 +224,26 @@ describe('Translations of object names', () => {
         s.onRegister(250, 3000, 30);
         s.onRegister(129, 1, 1);
         s.update(day2);
+        const { RefrigerantMonitor } = require('../lib/refrigerant-monitor');
+        const { REFRIGERANT_SENSORS } = require('../lib/models/midea-common');
+        const rm = new RefrigerantMonitor('R290', REFRIGERANT_SENSORS, (_rel, _val, name) => names.push(name), {
+            steadyMin: 0,
+        });
+        for (const [a, v] of Object.entries({
+            116: 2370,
+            117: 490,
+            108: 85,
+            109: 7,
+            112: 55,
+            110: 63,
+            107: 7,
+            100: 53,
+        })) {
+            rm.onRegister(Number(a), v, v);
+        }
+        rm.update(0);
         names.push(
+            'Refrigerant circuit',
             'Operation',
             'Disinfection',
             'Settings',

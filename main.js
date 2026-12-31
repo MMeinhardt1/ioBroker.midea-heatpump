@@ -10,6 +10,7 @@ const ModbusConnection = require('./lib/modbus');
 const { buildBlocks, decode, encode } = require('./lib/decoder');
 const { getModel } = require('./lib/models');
 const { Statistics } = require('./lib/statistics');
+const { RefrigerantMonitor } = require('./lib/refrigerant-monitor');
 const { translateName } = require('./lib/i18n');
 
 /** German names of versions before 0.4.0 -> English names, used once by _migrateNames() */
@@ -24,6 +25,7 @@ const FOLDER_NAMES = /** @type {Record<string, string>} */ ({
     Funktion: 'Functions',
     Heizkurve: 'Heating curve',
     Heizstab: 'Backup heater',
+    Kaeltekreis: 'Refrigerant circuit',
     'Heizstab.Intern': 'Internal',
     Info: 'Device info',
     Register: 'Raw registers',
@@ -74,6 +76,8 @@ class MideaHeatpump extends utils.Adapter {
         this.model = undefined;
         /** @type {Statistics | null} */
         this.stats = null;
+        /** @type {RefrigerantMonitor | null} */
+        this.refrigerant = null;
         this._stopped = false;
         this._pollTimer = null;
         this._tickTimer = null;
@@ -166,6 +170,13 @@ class MideaHeatpump extends utils.Adapter {
             (type, data) => this.log.debug(`[statistik] ${type} ${JSON.stringify(data)}`),
         );
         await this._restoreStatistics();
+        this.refrigerant = this.model.refrigerantSensors
+            ? new RefrigerantMonitor(
+                  this.model.refrigerant,
+                  this.model.refrigerantSensors,
+                  (rel, val, name, unit, role) => this._put(rel, val, { name, unit, role }),
+              )
+            : null;
         await this._subscribeMeters();
         this.subscribeStates('*');
 
@@ -723,6 +734,7 @@ class MideaHeatpump extends utils.Adapter {
      */
     _handleValue(reg, raw, value, force) {
         this.stats.onRegister(reg.addr, value, raw);
+        this.refrigerant?.onRegister(reg.addr, value, raw);
         const map = this.model.mapping[reg.addr];
         if (map && map.bits) {
             for (const [bit, id, , , feature] of map.bits) {
@@ -761,6 +773,9 @@ class MideaHeatpump extends utils.Adapter {
             this._checkModel();
         }
         this.stats.update();
+        if (complete) {
+            this.refrigerant?.update();
+        }
         const s = this.modbus.stats;
         this._set('info.requests', s.requests);
         this._set('info.timeouts', s.timeouts);

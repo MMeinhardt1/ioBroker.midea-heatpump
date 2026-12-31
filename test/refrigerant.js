@@ -149,3 +149,84 @@ describe('Heating cycle', () => {
         }
     });
 });
+
+describe('Refrigerant monitor', () => {
+    const { RefrigerantMonitor } = require('../lib/refrigerant-monitor');
+    const { REFRIGERANT_SENSORS } = require('../lib/models/midea-common');
+    // heating at 7 °C outdoor (median of a real unit): 14.4 / 4.9 bar, Tp 53, Th 8, T2 34, flow 39
+    const HEATING = { 116: 1440, 117: 490, 108: 53, 109: 8, 112: 34, 110: 39, 107: 7, 100: 25, 128: 0 };
+
+    /**
+     * Feed values every 10 s.
+     *
+     * @param {RefrigerantMonitor} m - monitor
+     * @param {Record<number, number>} values - register values
+     * @param {number} from - start time in ms
+     * @param {number} minutes - duration
+     * @returns {number} end time
+     */
+    function feed(m, values, from, minutes) {
+        let t = from;
+        for (let i = 0; i < minutes * 6; i++) {
+            for (const [a, v] of Object.entries(values)) {
+                m.onRegister(Number(a), v, v);
+            }
+            m.update(t);
+            t += 10000;
+        }
+        return t;
+    }
+
+    it('calculates the cycle values only after 10 minutes of steady operation', () => {
+        /** @type {Record<string, number|boolean>} */
+        const out = {};
+        const m = new RefrigerantMonitor('R290', REFRIGERANT_SENSORS, (rel, val) => (out[rel] = val));
+        let t = feed(m, HEATING, 0, 9);
+        assert.strictEqual(out['Kaeltekreis.Gueltig'], false);
+        assert.strictEqual(out['Kaeltekreis.COP_geschaetzt'], undefined);
+        t = feed(m, HEATING, t, 2);
+        assert.strictEqual(out['Kaeltekreis.Gueltig'], true);
+        assert.strictEqual(out['Kaeltekreis.T_Verfluessigung'], 42.2);
+        assert.strictEqual(out['Kaeltekreis.T_Verdampfung'], 1.1);
+        assert.strictEqual(out['Kaeltekreis.Ueberhitzung'], 6.9);
+        assert.strictEqual(out['Kaeltekreis.Unterkuehlung'], 8.2);
+        assert.strictEqual(out['Kaeltekreis.Heissgas_Ueberhitzung'], 10.8);
+        assert.strictEqual(out['Kaeltekreis.Abstand_Verfluessiger'], 3.2);
+        assert.strictEqual(out['Kaeltekreis.Abstand_Verdampfer'], 5.9);
+        assert.strictEqual(out['Kaeltekreis.COP_geschaetzt'], 5.27);
+        // Tp reads too low at 25 Hz: no efficiency from Tp
+        assert.strictEqual(out['Kaeltekreis.Guetegrad_Tp'], undefined);
+        assert.ok(t > 0);
+    });
+
+    it('starts again after a defrost or a compressor stop', () => {
+        /** @type {Record<string, number|boolean>} */
+        const out = {};
+        const m = new RefrigerantMonitor('R290', REFRIGERANT_SENSORS, (rel, val) => (out[rel] = val));
+        let t = feed(m, HEATING, 0, 12);
+        assert.strictEqual(out['Kaeltekreis.Gueltig'], true);
+        t = feed(m, { ...HEATING, 128: 2 }, t, 1);
+        assert.strictEqual(out['Kaeltekreis.Gueltig'], false, 'defrost');
+        t = feed(m, HEATING, t, 5);
+        assert.strictEqual(out['Kaeltekreis.Gueltig'], false, 'not yet steady after the defrost');
+        t = feed(m, { ...HEATING, 100: 0 }, t, 1);
+        assert.strictEqual(out['Kaeltekreis.Gueltig'], false, 'compressor off');
+    });
+
+    it('calculates the efficiency from Tp at high load (hot water)', () => {
+        /** @type {Record<string, number|boolean>} */
+        const out = {};
+        const m = new RefrigerantMonitor('R290', REFRIGERANT_SENSORS, (rel, val) => (out[rel] = val));
+        feed(m, { 116: 2370, 117: 490, 108: 85, 109: 7, 112: 55, 110: 63, 107: 7, 100: 53, 128: 0 }, 0, 12);
+        assert.strictEqual(out['Kaeltekreis.Guetegrad_Tp'], 0.79);
+        assert.strictEqual(out['Kaeltekreis.Unterkuehlung'], 10.6);
+    });
+
+    it('cycle with a given isentropic efficiency', () => {
+        const r = getRefrigerant('R290');
+        const c = cycle(r, { pHigh: 14.4, pLow: 4.9, tSuction: 8, tLiquid: 34, isentropicEfficiency: 0.75 });
+        assert.ok(c);
+        assert.ok(Math.abs(c.isentropicEfficiency - 0.75) < 1e-9);
+        assert.ok(Math.abs(c.cop - 5.27) < 0.02);
+    });
+});

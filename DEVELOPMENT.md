@@ -41,7 +41,7 @@ python3 tools/generate-refrigerant-tables.py
 
 Supported: R290 and R32. To add a refrigerant, add it to `REFRIGERANTS` in the script and to `LOADERS` in
 `lib/refrigerant.js`, then add reference values to `test/refrigerant.js`. Each model names its refrigerant in
-`refrigerant`. R32 is checked against CoolProp only, not against a real unit yet.
+`refrigerant` and the registers of the sensors in `refrigerantSensors` (`lib/refrigerant-monitor.js` uses them). R32 is checked against CoolProp only, not against a real unit yet. The tables are excluded from Prettier (`.prettierignore`) to stay compact.
 
 ## Release
 

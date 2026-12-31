@@ -287,6 +287,18 @@
         "uk": "Частота компресора",
         "zh-cn": "压缩机频率"
     },
+    "Compressor isentropic efficiency from Tp (high load only)": {
+        "de": "Verdichter-Gütegrad aus Tp (nur bei hoher Last)",
+        "ru": "Изоэнтропный КПД компрессора по Tp (только при высокой нагрузке)",
+        "pt": "Eficiência isentrópica do compressor a partir de Tp (só com carga elevada)",
+        "nl": "Isentroop rendement compressor uit Tp (alleen bij hoge belasting)",
+        "fr": "Rendement isentropique du compresseur d'après Tp (forte charge uniquement)",
+        "it": "Rendimento isentropico del compressore da Tp (solo ad alto carico)",
+        "es": "Rendimiento isentrópico del compresor a partir de Tp (solo con carga alta)",
+        "pl": "Sprawność izentropowa sprężarki z Tp (tylko przy dużym obciążeniu)",
+        "uk": "Ізоентропний ККД компресора за Tp (лише при високому навантаженні)",
+        "zh-cn": "由 Tp 计算的压缩机等熵效率（仅高负荷）"
+    },
     "Compressor operating hours total (device counter, full hours)": {
         "de": "Verdichter-Betriebsstunden gesamt (Gerätezähler, ganze Stunden)",
         "ru": "Наработка компрессора всего (счётчик устройства, полные часы)",
@@ -382,6 +394,30 @@
         "pl": "Sprężarka: data wartości na dziś",
         "uk": "Компресор: дата значень за сьогодні",
         "zh-cn": "压缩机：今日数值的日期"
+    },
+    "Condenser approach (condensing - flow)": {
+        "de": "Abstand Verflüssiger (Verflüssigung − Vorlauf)",
+        "ru": "Недогрев конденсатора (конденсация − подача)",
+        "pt": "Diferença no condensador (condensação − ida)",
+        "nl": "Temperatuurverschil condensor (condensatie − aanvoer)",
+        "fr": "Pincement du condenseur (condensation − départ)",
+        "it": "Differenza al condensatore (condensazione − mandata)",
+        "es": "Diferencia en el condensador (condensación − impulsión)",
+        "pl": "Różnica na skraplaczu (skraplanie − zasilanie)",
+        "uk": "Різниця на конденсаторі (конденсація − подача)",
+        "zh-cn": "冷凝器温差（冷凝温度 − 出水温度）"
+    },
+    "Condensing temperature": {
+        "de": "Verflüssigungstemperatur",
+        "ru": "Температура конденсации",
+        "pt": "Temperatura de condensação",
+        "nl": "Condensatietemperatuur",
+        "fr": "Température de condensation",
+        "it": "Temperatura di condensazione",
+        "es": "Temperatura de condensación",
+        "pl": "Temperatura skraplania",
+        "uk": "Температура конденсації",
+        "zh-cn": "冷凝温度"
     },
     "Configured power backup heater IBH1": {
         "de": "Konfigurierte Leistung Reserveheizung IBH1",
@@ -611,6 +647,18 @@
         "uk": "Власна опалювальна крива: тепла опорна точка зовнішньої температури (T4H2)",
         "zh-cn": "自定义供暖曲线：高温端室外温度 (T4H2)"
     },
+    "Cycle COP, estimated with an isentropic efficiency of 0.75": {
+        "de": "Kreisprozess-COP, geschätzt mit Verdichter-Gütegrad 0,75",
+        "ru": "COP цикла, оценка при изоэнтропном КПД 0,75",
+        "pt": "COP do ciclo, estimado com eficiência isentrópica de 0,75",
+        "nl": "COP van de kringloop, geschat met isentroop rendement 0,75",
+        "fr": "COP du cycle, estimé avec un rendement isentropique de 0,75",
+        "it": "COP del ciclo, stimato con rendimento isentropico 0,75",
+        "es": "COP del ciclo, estimado con rendimiento isentrópico de 0,75",
+        "pl": "COP obiegu, szacowany przy sprawności izentropowej 0,75",
+        "uk": "COP циклу, оцінка при ізоентропному ККД 0,75",
+        "zh-cn": "循环 COP（按等熵效率 0.75 估算）"
+    },
     "Daily values": {
         "de": "Tageswerte",
         "ru": "Суточные значения",
@@ -646,6 +694,18 @@
         "pl": "Informacje o urządzeniu",
         "uk": "Інформація про пристрій",
         "zh-cn": "设备信息"
+    },
+    "Discharge superheat (Tp - condensing)": {
+        "de": "Heißgas-Überhitzung (Tp − Verflüssigung)",
+        "ru": "Перегрев нагнетания (Tp − конденсация)",
+        "pt": "Sobreaquecimento de descarga (Tp − condensação)",
+        "nl": "Persgasoververhitting (Tp − condensatie)",
+        "fr": "Surchauffe au refoulement (Tp − condensation)",
+        "it": "Surriscaldamento di mandata (Tp − condensazione)",
+        "es": "Recalentamiento de descarga (Tp − condensación)",
+        "pl": "Przegrzanie tłoczenia (Tp − skraplanie)",
+        "uk": "Перегрів нагнітання (Tp − конденсація)",
+        "zh-cn": "排气过热度（Tp − 冷凝温度）"
     },
     "Disinfection": {
         "de": "Desinfektion",
@@ -935,6 +995,54 @@
         "uk": "Облік енергії увімкнено",
         "zh-cn": "能量计量已启用"
     },
+    "Enthalpy after the condenser (3)": {
+        "de": "Enthalpie nach dem Verflüssiger (3)",
+        "ru": "Энтальпия после конденсатора (3)",
+        "pt": "Entalpia após o condensador (3)",
+        "nl": "Enthalpie na de condensor (3)",
+        "fr": "Enthalpie après le condenseur (3)",
+        "it": "Entalpia dopo il condensatore (3)",
+        "es": "Entalpía tras el condensador (3)",
+        "pl": "Entalpia za skraplaczem (3)",
+        "uk": "Ентальпія після конденсатора (3)",
+        "zh-cn": "冷凝器后焓值 (3)"
+    },
+    "Enthalpy after the expansion valve (4)": {
+        "de": "Enthalpie nach dem Expansionsventil (4)",
+        "ru": "Энтальпия после расширительного клапана (4)",
+        "pt": "Entalpia após a válvula de expansão (4)",
+        "nl": "Enthalpie na het expansieventiel (4)",
+        "fr": "Enthalpie après le détendeur (4)",
+        "it": "Entalpia dopo la valvola di espansione (4)",
+        "es": "Entalpía tras la válvula de expansión (4)",
+        "pl": "Entalpia za zaworem rozprężnym (4)",
+        "uk": "Ентальпія після розширювального клапана (4)",
+        "zh-cn": "膨胀阀后焓值 (4)"
+    },
+    "Enthalpy compressor inlet (1)": {
+        "de": "Enthalpie Verdichtereintritt (1)",
+        "ru": "Энтальпия на входе компрессора (1)",
+        "pt": "Entalpia na entrada do compressor (1)",
+        "nl": "Enthalpie compressorinlaat (1)",
+        "fr": "Enthalpie entrée compresseur (1)",
+        "it": "Entalpia ingresso compressore (1)",
+        "es": "Entalpía entrada del compresor (1)",
+        "pl": "Entalpia na wlocie sprężarki (1)",
+        "uk": "Ентальпія на вході компресора (1)",
+        "zh-cn": "压缩机入口焓值 (1)"
+    },
+    "Enthalpy compressor outlet (2, estimated)": {
+        "de": "Enthalpie Verdichteraustritt (2, geschätzt)",
+        "ru": "Энтальпия на выходе компрессора (2, оценка)",
+        "pt": "Entalpia na saída do compressor (2, estimada)",
+        "nl": "Enthalpie compressoruitlaat (2, geschat)",
+        "fr": "Enthalpie sortie compresseur (2, estimée)",
+        "it": "Entalpia uscita compressore (2, stimata)",
+        "es": "Entalpía salida del compresor (2, estimada)",
+        "pl": "Entalpia na wylocie sprężarki (2, szacowana)",
+        "uk": "Ентальпія на виході компресора (2, оцінка)",
+        "zh-cn": "压缩机出口焓值 (2，估算)"
+    },
     "Error code (table 2)": {
         "de": "Fehlercode (Tabelle 2)",
         "ru": "Код ошибки (таблица 2)",
@@ -946,6 +1054,30 @@
         "pl": "Kod błędu (tabela 2)",
         "uk": "Код помилки (таблиця 2)",
         "zh-cn": "故障代码（表 2）"
+    },
+    "Evaporating temperature": {
+        "de": "Verdampfungstemperatur",
+        "ru": "Температура испарения",
+        "pt": "Temperatura de evaporação",
+        "nl": "Verdampingstemperatuur",
+        "fr": "Température d'évaporation",
+        "it": "Temperatura di evaporazione",
+        "es": "Temperatura de evaporación",
+        "pl": "Temperatura parowania",
+        "uk": "Температура випаровування",
+        "zh-cn": "蒸发温度"
+    },
+    "Evaporator approach (outdoor - evaporating)": {
+        "de": "Abstand Verdampfer (Außen − Verdampfung)",
+        "ru": "Недогрев испарителя (наружная − испарение)",
+        "pt": "Diferença no evaporador (exterior − evaporação)",
+        "nl": "Temperatuurverschil verdamper (buiten − verdamping)",
+        "fr": "Pincement de l'évaporateur (extérieur − évaporation)",
+        "it": "Differenza all'evaporatore (esterno − evaporazione)",
+        "es": "Diferencia en el evaporador (exterior − evaporación)",
+        "pl": "Różnica na parowniku (zewnątrz − parowanie)",
+        "uk": "Різниця на випарнику (зовнішня − випаровування)",
+        "zh-cn": "蒸发器温差（室外温度 − 蒸发温度）"
     },
     "External circulation pump (Pump_o) running": {
         "de": "Externe Umwälzpumpe (Pump_o) läuft",
@@ -2087,6 +2219,30 @@
         "uk": "Сирі регістри",
         "zh-cn": "原始寄存器"
     },
+    "Refrigerant circuit": {
+        "de": "Kältekreis",
+        "ru": "Холодильный контур",
+        "pt": "Circuito frigorífico",
+        "nl": "Koelcircuit",
+        "fr": "Circuit frigorifique",
+        "it": "Circuito frigorifero",
+        "es": "Circuito frigorífico",
+        "pl": "Obieg chłodniczy",
+        "uk": "Холодильний контур",
+        "zh-cn": "制冷回路"
+    },
+    "Refrigerant cycle values valid (compressor running steadily)": {
+        "de": "Kältekreis-Werte gültig (Verdichter läuft stabil)",
+        "ru": "Значения холодильного контура действительны (компрессор работает стабильно)",
+        "pt": "Valores do circuito frigorífico válidos (compressor em funcionamento estável)",
+        "nl": "Koelcircuitwaarden geldig (compressor draait stabiel)",
+        "fr": "Valeurs du circuit frigorifique valides (compresseur en marche stable)",
+        "it": "Valori del circuito frigorifero validi (compressore in funzione stabile)",
+        "es": "Valores del circuito frigorífico válidos (compresor en marcha estable)",
+        "pl": "Wartości obiegu chłodniczego aktualne (sprężarka pracuje stabilnie)",
+        "uk": "Значення холодильного контуру дійсні (компресор працює стабільно)",
+        "zh-cn": "制冷回路数值有效（压缩机稳定运行）"
+    },
     "Requests without answer (even after retry)": {
         "de": "Anfragen ohne Antwort (auch nach Wiederholung)",
         "ru": "Запросы без ответа (даже после повтора)",
@@ -2398,6 +2554,30 @@
         "pl": "Podmodel modułu hydraulicznego",
         "uk": "Підмодель гідромодуля",
         "zh-cn": "水力模块子型号"
+    },
+    "Subcooling after the condenser": {
+        "de": "Unterkühlung nach dem Verflüssiger",
+        "ru": "Переохлаждение после конденсатора",
+        "pt": "Subarrefecimento após o condensador",
+        "nl": "Nakoeling na de condensor",
+        "fr": "Sous-refroidissement après le condenseur",
+        "it": "Sottoraffreddamento dopo il condensatore",
+        "es": "Subenfriamiento tras el condensador",
+        "pl": "Dochłodzenie za skraplaczem",
+        "uk": "Переохолодження після конденсатора",
+        "zh-cn": "冷凝器后过冷度"
+    },
+    "Superheat at the compressor inlet": {
+        "de": "Überhitzung am Verdichtereintritt",
+        "ru": "Перегрев на входе компрессора",
+        "pt": "Sobreaquecimento na entrada do compressor",
+        "nl": "Oververhitting aan de compressorinlaat",
+        "fr": "Surchauffe à l'entrée du compresseur",
+        "it": "Surriscaldamento all'ingresso del compressore",
+        "es": "Recalentamiento a la entrada del compresor",
+        "pl": "Przegrzanie na wlocie sprężarki",
+        "uk": "Перегрів на вході компресора",
+        "zh-cn": "压缩机入口过热度"
     },
     "T1 sensor enabled": {
         "de": "T1-Fühler aktiviert",

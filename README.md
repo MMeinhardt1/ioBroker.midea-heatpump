@@ -50,6 +50,29 @@ More models can be added, see [DEVELOPMENT.md](DEVELOPMENT.md).
 
 State IDs are German (e.g. `Temperaturen.Vorlauf` = flow temperature, `Tageswerte` = daily values), matching the original Node-RED flow this adapter replaces, so existing scripts, Node-RED flows and InfluxDB/Grafana queries keep working. The object names are shown in all 11 ioBroker languages.
 
+## Refrigerant circuit (`Kaeltekreis.*`)
+
+For models with a known refrigerant (MHC-V8WD2RN7: R290) the adapter calculates the state of the refrigerant
+circuit from the unit's pressures and temperatures, with refrigerant tables generated from CoolProp. Values are
+calculated only after the compressor has run for 10 minutes without a defrost, averaged over the last 5 minutes
+(the unit reports whole degrees). `Kaeltekreis.Gueltig` shows whether the values are current.
+
+| State                                         | Meaning                                         | Source                                             |
+| --------------------------------------------- | ----------------------------------------------- | -------------------------------------------------- |
+| `T_Verfluessigung`, `T_Verdampfung`           | condensing and evaporating temperature          | high and low pressure                              |
+| `Ueberhitzung`                                | superheat at the compressor inlet               | Th minus evaporating temperature                   |
+| `Unterkuehlung`                               | subcooling after the condenser                  | condensing temperature minus T2                    |
+| `Heissgas_Ueberhitzung`                       | discharge superheat                             | Tp minus condensing temperature                    |
+| `Abstand_Verfluessiger`, `Abstand_Verdampfer` | temperature approach of the heat exchangers     | condensing minus flow, outdoor minus evaporating   |
+| `COP_geschaetzt`, `h1` to `h4`                | cycle COP and enthalpies of the log p-h diagram | **estimate** with an isentropic efficiency of 0.75 |
+| `Guetegrad_Tp`                                | compressor isentropic efficiency from Tp        | only at 45 Hz or more, between 0.4 and 0.95        |
+
+The discharge sensor Tp sits on the pipe surface and reads too low at part load, so the cycle COP and h2 are
+estimated with a fixed efficiency instead of Tp. The cycle COP covers the refrigerant only: compressor motor and
+inverter losses, defrosting, fan and pumps are not included, so the measured COP is lower. Over weeks, rising
+superheat with falling subcooling hints at a loss of refrigerant, a growing evaporator approach at a dirty or iced
+outdoor coil.
+
 ## Configuration (example: ESP bridge)
 
 | Setting                | Value                                            |
@@ -92,7 +115,7 @@ Then add an instance in ioBroker Admin under Adapters. The adapter is not listed
 
 ### **WORK IN PROGRESS**
 
-- Dev: refrigerant tables (R290, R32) and calculation of the refrigerant cycle, not used by the adapter yet
+- New states `Kaeltekreis.*`: condensing and evaporating temperature, superheat, subcooling, discharge superheat, heat exchanger approaches, estimated cycle COP and enthalpies, calculated with refrigerant tables (R290, R32)
 - Docs: installation without `iob add`, the adapter is not in the official repository yet
 
 ### 0.4.3 (2026-12-20)

@@ -48,6 +48,29 @@ Weitere Modelle lassen sich ergänzen, siehe [DEVELOPMENT.md](../../DEVELOPMENT.
 
     Werte außerhalb der Grenzen werden abgelehnt. Bitfelder werden frisch gelesen, ein Bit geändert und zurückgeschrieben. Nach jedem Schreiben wird das Register zurückgelesen und der Datenpunkt bestätigt.
 
+## Kältekreis (`Kaeltekreis.*`)
+
+Bei Modellen mit bekanntem Kältemittel (MHC-V8WD2RN7: R290) berechnet der Adapter aus den Drücken und Temperaturen
+der Wärmepumpe den Zustand des Kältekreises, mit Stoffdaten aus CoolProp. Die Werte entstehen erst, wenn der
+Verdichter 10 Minuten ohne Abtauen läuft, gemittelt über die letzten 5 Minuten (die Wärmepumpe liefert ganze Grad).
+`Kaeltekreis.Gueltig` zeigt, ob die Werte aktuell sind.
+
+| Datenpunkt                                    | Bedeutung                                                | Grundlage                                            |
+| --------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
+| `T_Verfluessigung`, `T_Verdampfung`           | Verflüssigungs- und Verdampfungstemperatur               | Hoch- und Niederdruck                                |
+| `Ueberhitzung`                                | Überhitzung am Verdichtereintritt                        | Th minus Verdampfungstemperatur                      |
+| `Unterkuehlung`                               | Unterkühlung nach dem Verflüssiger                       | Verflüssigungstemperatur minus T2                    |
+| `Heissgas_Ueberhitzung`                       | Heißgas-Überhitzung                                      | Tp minus Verflüssigungstemperatur                    |
+| `Abstand_Verfluessiger`, `Abstand_Verdampfer` | Temperaturabstand der Wärmetauscher                      | Verflüssigung minus Vorlauf, Außen minus Verdampfung |
+| `COP_geschaetzt`, `h1` bis `h4`               | Kreisprozess-COP und Enthalpien für das log-p-h-Diagramm | **Schätzung** mit Verdichter-Gütegrad 0,75           |
+| `Guetegrad_Tp`                                | Verdichter-Gütegrad aus Tp                               | nur ab 45 Hz und zwischen 0,4 und 0,95               |
+
+Der Heißgasfühler Tp sitzt außen am Rohr und zeigt bei Teillast zu wenig. Deshalb werden der Kreisprozess-COP und
+h2 mit einem festen Gütegrad geschätzt statt aus Tp. Der Kreisprozess-COP betrifft nur das Kältemittel: Verluste
+von Verdichtermotor und Inverter, Abtauen, Ventilator und Pumpen fehlen, der gemessene COP ist deshalb niedriger.
+Über Wochen beobachtet deutet steigende Überhitzung bei sinkender Unterkühlung auf Kältemittelverlust hin, ein
+wachsender Abstand am Verdampfer auf ein verschmutztes oder vereistes Außenregister.
+
 ## Konfiguration (Beispiel ESP-Bridge)
 
 | Einstellung             | Wert                                               |

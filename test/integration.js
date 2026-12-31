@@ -176,6 +176,13 @@ tests.integration(path.join(__dirname, '..'), {
                     assert.strictEqual(f && f.type, 'folder');
                     assert.strictEqual(f.common.name.en, 'Disinfection');
                 }
+                // refrigerant cycle: validity state and translated folder
+                {
+                    const f = await harness.objects.getObjectAsync('midea-heatpump.0.Kaeltekreis');
+                    assert.strictEqual(f && f.common.name.en, 'Refrigerant circuit');
+                    const v = await harness.objects.getObjectAsync('midea-heatpump.0.Kaeltekreis.Gueltig');
+                    assert.strictEqual(v && v.common.type, 'boolean');
+                }
                 // German names of the old version are translated at start
                 {
                     const o = await harness.objects.getObjectAsync('midea-heatpump.0.Stromverbrauch');
