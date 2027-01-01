@@ -22,7 +22,7 @@
     "url": "https://github.com/MMeinhardt1/ioBroker.midea-heatpump.git"
   },
   "dependencies": {
-    "@iobroker/adapter-core": "^3.4.3",
+    "@iobroker/adapter-core": "^3.5.0",
     "modbus-serial": "^8.0.25"
   },
   "optionalDependencies": {
